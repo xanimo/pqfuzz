@@ -1,0 +1,60 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3497722508
+INFO: Loaded 1 modules   (1699 inline 8-bit counters): 1699 [0x6295821f35b0, 0x6295821f3c53), 
+INFO: Loaded 1 PC tables (1699 PCs): 1699 [0x6295821f3c58,0x6295821fa688), 
+INFO:       49 files found in ./corpus/slhdsa
+INFO: seed corpus: files: 49 min: 2b max: 8446b total: 360096b rss: 32Mb
+#50	INITED cov: 174 ft: 300 corp: 37/262Kb exec/s: 0 rss: 39Mb
+#153	REDUCE cov: 174 ft: 300 corp: 37/262Kb lim: 8432 exec/s: 0 rss: 41Mb L: 1/8432 MS: 3 ChangeByte-ChangeBit-EraseBytes-
+#283	REDUCE cov: 174 ft: 300 corp: 37/262Kb lim: 8432 exec/s: 0 rss: 44Mb L: 83/8432 MS: 5 CopyPart-InsertByte-ChangeBinInt-ChangeASCIIInt-EraseBytes-
+#1024	pulse  cov: 174 ft: 300 corp: 37/262Kb lim: 8432 exec/s: 512 rss: 56Mb
+#1170	REDUCE cov: 174 ft: 300 corp: 37/262Kb lim: 8432 exec/s: 585 rss: 58Mb L: 81/8432 MS: 1 EraseBytes-
+#1412	REDUCE cov: 174 ft: 300 corp: 37/262Kb lim: 8432 exec/s: 470 rss: 63Mb L: 70/8432 MS: 1 EraseBytes-
+#1910	REDUCE cov: 174 ft: 300 corp: 37/262Kb lim: 8432 exec/s: 477 rss: 71Mb L: 57/8432 MS: 2 ChangeASCIIInt-EraseBytes-
+#1950	NEW    cov: 174 ft: 302 corp: 38/270Kb lim: 8432 exec/s: 390 rss: 72Mb L: 8432/8432 MS: 5 CopyPart-CopyPart-ChangeASCIIInt-ChangeASCIIInt-ChangeByte-
+#2048	pulse  cov: 174 ft: 302 corp: 38/270Kb lim: 8432 exec/s: 409 rss: 74Mb
+#2213	REDUCE cov: 174 ft: 302 corp: 38/270Kb lim: 8432 exec/s: 442 rss: 77Mb L: 50/8432 MS: 2 CrossOver-EraseBytes-
+#2690	REDUCE cov: 174 ft: 302 corp: 38/270Kb lim: 8432 exec/s: 384 rss: 85Mb L: 43/8432 MS: 1 EraseBytes-
+#4096	pulse  cov: 174 ft: 302 corp: 38/270Kb lim: 8445 exec/s: 409 rss: 108Mb
+#4324	REDUCE cov: 174 ft: 302 corp: 38/270Kb lim: 8445 exec/s: 432 rss: 112Mb L: 42/8432 MS: 3 InsertRepeatedBytes-InsertByte-EraseBytes-
+#7797	REDUCE cov: 174 ft: 302 corp: 38/270Kb lim: 8471 exec/s: 487 rss: 169Mb L: 37/8432 MS: 2 InsertByte-EraseBytes-
+#8192	pulse  cov: 174 ft: 302 corp: 38/270Kb lim: 8471 exec/s: 481 rss: 176Mb
+#10339	NEW    cov: 174 ft: 305 corp: 39/278Kb lim: 8484 exec/s: 492 rss: 213Mb L: 8432/8432 MS: 1 ChangeBinInt-
+#15010	NEW    cov: 174 ft: 306 corp: 40/286Kb lim: 8523 exec/s: 517 rss: 292Mb L: 8157/8432 MS: 1 ChangeByte-
+#16384	pulse  cov: 174 ft: 306 corp: 40/286Kb lim: 8536 exec/s: 512 rss: 315Mb
+#32768	pulse  cov: 174 ft: 306 corp: 40/286Kb lim: 8692 exec/s: 555 rss: 375Mb
+#36556	NEW    cov: 174 ft: 307 corp: 41/294Kb lim: 8731 exec/s: 553 rss: 375Mb L: 8157/8432 MS: 1 ChangeBit-
+#41649	NEW    cov: 174 ft: 308 corp: 42/302Kb lim: 8770 exec/s: 555 rss: 375Mb L: 7982/8432 MS: 3 CMP-ChangeByte-CrossOver- DE: "\364\036\000\000\000\000\000\000"-
+#50178	NEW    cov: 174 ft: 311 corp: 43/310Kb lim: 8848 exec/s: 557 rss: 376Mb L: 8432/8432 MS: 4 ChangeASCIIInt-ChangeBinInt-ShuffleBytes-PersAutoDict- DE: "\364\036\000\000\000\000\000\000"-
+#53234	NEW    cov: 174 ft: 312 corp: 44/318Kb lim: 8874 exec/s: 560 rss: 376Mb L: 8432/8432 MS: 1 ShuffleBytes-
+#54580	NEW    cov: 174 ft: 315 corp: 45/327Kb lim: 8887 exec/s: 556 rss: 376Mb L: 8432/8432 MS: 1 ChangeByte-
+#55477	NEW    cov: 174 ft: 317 corp: 46/335Kb lim: 8887 exec/s: 560 rss: 376Mb L: 8432/8432 MS: 2 ChangeASCIIInt-ChangeBit-
+#65536	pulse  cov: 174 ft: 317 corp: 46/335Kb lim: 8978 exec/s: 560 rss: 377Mb
+#131072	pulse  cov: 174 ft: 317 corp: 46/335Kb lim: 9000 exec/s: 574 rss: 378Mb
+#216530	NEW    cov: 174 ft: 318 corp: 47/343Kb lim: 9000 exec/s: 578 rss: 378Mb L: 8432/8432 MS: 3 ChangeBinInt-ChangeASCIIInt-ShuffleBytes-
+#262144	pulse  cov: 174 ft: 318 corp: 47/343Kb lim: 9000 exec/s: 579 rss: 378Mb
+#309492	NEW    cov: 174 ft: 319 corp: 48/351Kb lim: 9000 exec/s: 582 rss: 379Mb L: 8157/8432 MS: 2 ChangeByte-ChangeByte-
+	NEW_FUNC[1/1]: 0x629582180eb8 in void std::__copy_move<false, false, std::random_access_iterator_tag>::__assign_one<unsigned char, unsigned char const>(unsigned char*, unsigned char const*) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algobase.h:398
+#328112	NEW    cov: 177 ft: 322 corp: 49/359Kb lim: 9000 exec/s: 576 rss: 379Mb L: 7896/8432 MS: 5 ChangeByte-InsertByte-ChangeByte-ChangeBinInt-CMP- DE: "\001\000\000\004"-
+#353736	REDUCE cov: 177 ft: 322 corp: 49/359Kb lim: 9000 exec/s: 577 rss: 379Mb L: 36/8432 MS: 4 CMP-EraseBytes-ChangeBinInt-ChangeBinInt- DE: "SA\253\274[\331G\374&\252y\244\231(*\244"-
+#512239	NEW    cov: 177 ft: 324 corp: 50/367Kb lim: 9000 exec/s: 575 rss: 380Mb L: 8432/8432 MS: 3 ShuffleBytes-ChangeBinInt-ChangeBinInt-
+#524288	pulse  cov: 177 ft: 324 corp: 50/367Kb lim: 9000 exec/s: 574 rss: 380Mb
+#892691	NEW    cov: 177 ft: 327 corp: 51/375Kb lim: 9000 exec/s: 556 rss: 381Mb L: 8432/8432 MS: 2 ChangeBinInt-ShuffleBytes-
+#1048576	pulse  cov: 177 ft: 327 corp: 51/375Kb lim: 9000 exec/s: 558 rss: 382Mb
+#2097152	pulse  cov: 177 ft: 327 corp: 51/375Kb lim: 9000 exec/s: 550 rss: 383Mb
+#4194304	pulse  cov: 177 ft: 327 corp: 51/375Kb lim: 9000 exec/s: 524 rss: 384Mb
+#5202045	NEW    cov: 177 ft: 328 corp: 52/384Kb lim: 9000 exec/s: 520 rss: 384Mb L: 8432/8432 MS: 4 CrossOver-ShuffleBytes-CopyPart-PersAutoDict- DE: "\364\036\000\000\000\000\000\000"-
+#8367067	NEW    cov: 177 ft: 330 corp: 53/392Kb lim: 9000 exec/s: 513 rss: 384Mb L: 8432/8432 MS: 2 CopyPart-ChangeByte-
+#8388608	pulse  cov: 177 ft: 330 corp: 53/392Kb lim: 9000 exec/s: 513 rss: 384Mb
+#15099607	DONE   cov: 177 ft: 330 corp: 53/392Kb lim: 9000 exec/s: 524 rss: 384Mb
+###### Recommended dictionary. ######
+"\364\036\000\000\000\000\000\000" # Uses: 443840
+"\001\000\000\004" # Uses: 419629
+"SA\253\274[\331G\374&\252y\244\231(*\244" # Uses: 416241
+###### End of recommended dictionary. ######
+Done 15099607 runs in 28801 second(s)
+stat::number_of_executed_units: 15099607
+stat::average_exec_per_sec:     524
+stat::new_units_added:          26
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              384

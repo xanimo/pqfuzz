@@ -1,0 +1,78 @@
+# evidence for the verifiers in src/crypto
+
+records what was run against the four verifiers written for xanimo/dogecoin at e2d961b142 (`pqc-opcode-bip341-expiry`) and what was not, so a reader can repeat each number. none of this is an audit and none of it is a proof.
+
+## what is compared
+
+each verifier runs beside a second implementation on the same input under libFuzzer with AddressSanitizer and UndefinedBehaviorSanitizer, and the process aborts when the two verdicts differ. ml-dsa-44 and ml-dsa-87 are compared with pq-code-package/mldsa-native dc29c507, falcon-512 with PQClean falcon-512 clean 0586a82 and slh-dsa-sha2-128s with pq-code-package/slhdsa-c 4d41884. the two ml-dsa sign harnesses also derive a key from a fuzzed seed and sign with both, and require the same public key, secret key and signature bytes.
+
+## one run of 28800 seconds
+
+14 to 15 december 2026, x86_64, i5-10300H, clang 18.1.3, `-O2 -fsanitize=address,undefined`, eight processes at nice 10.
+
+```
+harness          processes  inputs      disagreements  crashes
+falcon_verify    1          74138711    0              0
+mldsa44_verify   2          57154298    0              0
+mldsa87_verify   2          27840497    0              0
+slhdsa_verify    1          15099607    0              0
+mldsa44_diff     1          1162323     0              0
+mldsa87_diff     1          575933      0              0
+```
+
+the counts are the `Done N runs` lines of `logs/<harness>/fuzz-*.log`, and `artifacts/` is empty.
+
+## coverage of the final corpus
+
+the corpus each harness ended with was replayed through a build with `-fprofile-instr-generate -fcoverage-mapping` and read with llvm-cov 18.1.3.
+
+```
+function                       lines     branches
+Falcon512Verify                33/33     29/30
+MLDSA44Verify                  55/55     31/32
+MLDSA87Verify                  55/55     31/32
+SLHDSASHA2128sVerify           11/11     9/10
+SLHDSASHA2128sVerifyInternal   27/28     6/8
+mldsa_impl.h, diff harnesses   423/423   169/174
+shake.cpp                      190/190   18/18
+```
+
+the branches not taken in the verify functions are `ctxlen > 255` in ml-dsa and slh-dsa where the harness holds the length in one byte, the bit reader running out in the falcon key where the length is checked first, the length check in `SLHDSASHA2128sVerifyInternal` which its caller has already made and whose return is the one line not run, and the empty-message branch of the slh-dsa message hash where the message always starts with the two-byte context prefix. 21 of the 73 slh-dsa corpus inputs have an empty message.
+
+the branches not taken in the ml-dsa sign path are the signer's retry when the hint has more than omega ones, `ctxlen > 255` in sign, the bit reader's first loop condition and a wrong key length passed to verify, which the verify harnesses do take.
+
+## planted bugs
+
+each change was made to a copy of the source and the harness named reported a disagreement, except the last. the unchanged source reports none in the run above.
+
+```
+verifier  change                                      found by                         time
+ml-dsa    hint indices not required to ascend         mldsa44_diff, mldsa44_verify     under 180 s
+ml-dsa    hint padding not required to be zero        mldsa44_diff, mldsa44_verify     under 180 s
+ml-dsa    z bound > for >=                            wycheproof tcId 125, 126 (44)    not by mutation
+                                                      and 151, 152 (87)
+falcon    -0 accepted                                 falcon_verify                    under 120 s
+falcon    nonzero trailing bits accepted              falcon_verify                    under 120 s
+falcon    nonzero padding accepted                    falcon_verify                    under 120 s
+slh-dsa   context left out of the message             slhdsa_verify                    20 s
+slh-dsa   leaf index masked to 8 bits                 slhdsa_verify                    11 s
+slh-dsa   signature longer than 7856 accepted         slhdsa_verify                    273 s
+slh-dsa   last byte of the root not compared          not found                        1940021 inputs, 1500 s
+```
+
+the last change is not found because the root is hashed into the slh-dsa message digest, so changing the key's last byte changes every index and the signature fails in both. an input that separates the two verifiers is a signature whose computed root matches the key in 15 bytes of 16, which is a forgery against 120 bits, so no test finds this change and only reading the comparison does. the 12 accepted corpus inputs with that key byte flipped are rejected by both.
+
+ml-dsa has a comparison of the same kind, where the challenge hash recomputed at the end is compared with the one in the signature and the challenge is derived from that one. the two loops are `slhdsa_sha2_128s.cpp` lines 392 to 394 over 16 bytes and `mldsa_impl.h` lines 601 to 603 over 32 bytes for ml-dsa-44 and 64 for ml-dsa-87, and no run here tests their bounds.
+
+## wycheproof
+
+C2SP/wycheproof cb2308fa39, the ml-dsa verify files.
+
+```
+ML-DSA-44  180 passed, 0 failed
+ML-DSA-87  241 passed, 0 failed
+```
+
+## not done
+
+no audit and no review by anyone outside the project. no proof of memory safety or of constant time. falcon-512 key generation and signing and slh-dsa key generation and signing are not compared with anything here, so the 495 lines of `falcon512.cpp` outside verification and the floating point files beside it were not run. no wycheproof or cctv vectors were run for falcon or slh-dsa. one machine, one compiler and one architecture, so no big-endian or 32-bit run.

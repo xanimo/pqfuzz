@@ -1,0 +1,45 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 4067912633
+INFO: Loaded 1 modules   (1703 inline 8-bit counters): 1703 [0x5a851cd12700, 0x5a851cd12da7), 
+INFO: Loaded 1 PC tables (1703 PCs): 1703 [0x5a851cd12da8,0x5a851cd19818), 
+INFO:      108 files found in ./corpus/verify44
+INFO: seed corpus: files: 108 min: 1b max: 4468b total: 416637b rss: 32Mb
+#109	INITED cov: 247 ft: 477 corp: 64/230Kb exec/s: 0 rss: 39Mb
+#8192	pulse  cov: 247 ft: 477 corp: 64/230Kb lim: 4354 exec/s: 4096 rss: 106Mb
+#11400	NEW    cov: 247 ft: 479 corp: 65/234Kb lim: 4390 exec/s: 3800 rss: 133Mb L: 4094/4282 MS: 1 CMP- DE: "\037\005\000\000\000\000\000\000"-
+#16384	pulse  cov: 247 ft: 479 corp: 65/234Kb lim: 4438 exec/s: 3276 rss: 175Mb
+#32768	pulse  cov: 247 ft: 479 corp: 65/234Kb lim: 4594 exec/s: 3276 rss: 312Mb
+#65536	pulse  cov: 247 ft: 479 corp: 65/234Kb lim: 4918 exec/s: 3120 rss: 373Mb
+#74886	RELOAD cov: 247 ft: 481 corp: 66/237Kb lim: 5014 exec/s: 3120 rss: 373Mb
+#129601	REDUCE cov: 247 ft: 481 corp: 66/237Kb lim: 5566 exec/s: 2644 rss: 376Mb L: 1316/4282 MS: 5 EraseBytes-PersAutoDict-ChangeASCIIInt-CMP-InsertRepeatedBytes- DE: "\037\005\000\000\000\000\000\000"-"\036\000\000\000"-
+#131072	pulse  cov: 247 ft: 481 corp: 66/237Kb lim: 5578 exec/s: 2621 rss: 376Mb
+#225514	REDUCE cov: 247 ft: 481 corp: 66/237Kb lim: 6514 exec/s: 2127 rss: 379Mb L: 1394/4282 MS: 2 ChangeByte-EraseBytes-
+#262144	pulse  cov: 247 ft: 481 corp: 66/237Kb lim: 6874 exec/s: 2048 rss: 379Mb
+#524288	pulse  cov: 247 ft: 481 corp: 66/237Kb lim: 8192 exec/s: 1899 rss: 383Mb
+#802663	RELOAD cov: 247 ft: 483 corp: 67/242Kb lim: 8192 exec/s: 1875 rss: 383Mb
+#1048576	pulse  cov: 247 ft: 483 corp: 67/242Kb lim: 8192 exec/s: 1842 rss: 385Mb
+#1342762	NEW    cov: 247 ft: 485 corp: 68/246Kb lim: 8192 exec/s: 1743 rss: 385Mb L: 4253/4282 MS: 1 ChangeBit-
+#1559219	NEW    cov: 247 ft: 486 corp: 69/250Kb lim: 8192 exec/s: 1694 rss: 385Mb L: 4253/4282 MS: 3 CopyPart-ChangeASCIIInt-ShuffleBytes-
+#2097152	pulse  cov: 247 ft: 486 corp: 69/250Kb lim: 8192 exec/s: 1470 rss: 392Mb
+#4194304	pulse  cov: 247 ft: 486 corp: 69/250Kb lim: 8192 exec/s: 1248 rss: 392Mb
+#7202044	NEW    cov: 247 ft: 487 corp: 70/254Kb lim: 8192 exec/s: 1112 rss: 392Mb L: 3742/4282 MS: 3 ChangeBinInt-ChangeBinInt-ChangeASCIIInt-
+#8388608	pulse  cov: 247 ft: 487 corp: 70/254Kb lim: 8192 exec/s: 1102 rss: 392Mb
+#10470616	NEW    cov: 247 ft: 488 corp: 71/257Kb lim: 8192 exec/s: 1083 rss: 393Mb L: 3754/4282 MS: 1 ChangeBit-
+#13073719	RELOAD cov: 247 ft: 489 corp: 72/261Kb lim: 8192 exec/s: 1065 rss: 393Mb
+#16777216	pulse  cov: 247 ft: 489 corp: 72/261Kb lim: 8192 exec/s: 1053 rss: 393Mb
+#23310067	RELOAD cov: 247 ft: 491 corp: 73/265Kb lim: 8192 exec/s: 1045 rss: 393Mb
+#24513425	REDUCE cov: 247 ft: 491 corp: 73/265Kb lim: 8192 exec/s: 1044 rss: 393Mb L: 3830/4282 MS: 3 EraseBytes-CMP-PersAutoDict- DE: "\000\002\000\000"-"\036\000\000\000"-
+#26059641	RELOAD cov: 247 ft: 492 corp: 74/269Kb lim: 8192 exec/s: 1044 rss: 393Mb
+#26845162	NEW    cov: 247 ft: 493 corp: 75/273Kb lim: 8192 exec/s: 1044 rss: 393Mb L: 3736/4490 MS: 1 ChangeBinInt-
+#30039718	DONE   cov: 247 ft: 493 corp: 75/273Kb lim: 8192 exec/s: 1043 rss: 393Mb
+###### Recommended dictionary. ######
+"\037\005\000\000\000\000\000\000" # Uses: 1231138
+"\036\000\000\000" # Uses: 1220743
+"\000\002\000\000" # Uses: 160461
+###### End of recommended dictionary. ######
+Done 30039718 runs in 28801 second(s)
+stat::number_of_executed_units: 30039718
+stat::average_exec_per_sec:     1043
+stat::new_units_added:          9
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              393
