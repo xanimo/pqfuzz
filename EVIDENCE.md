@@ -75,4 +75,4 @@ ML-DSA-87  241 passed, 0 failed
 
 ## not done
 
-no audit and no review by anyone outside the project. no proof of memory safety or of constant time. falcon-512 key generation and signing and slh-dsa key generation and signing are not compared with anything here, so the 495 lines of `falcon512.cpp` outside verification and the floating point files beside it were not run. no wycheproof or cctv vectors were run for falcon or slh-dsa. one machine, one compiler and one architecture, so no big-endian or 32-bit run.
+no audit and no review by anyone outside the project. no proof of memory safety or of constant time, and no proof that the two final comparisons named above cover every byte, which is the one property of the verifiers that a proof can show and a test cannot. falcon-512 key generation and signing and slh-dsa key generation and signing are not compared with anything here, so the 495 lines of `falcon512.cpp` outside verification and the floating point files beside it were not run. no wycheproof or cctv vectors were run for falcon or slh-dsa. one machine, one compiler and one architecture, so no big-endian or 32-bit run.
