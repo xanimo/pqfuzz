@@ -22,6 +22,18 @@ mldsa87_diff     1          575933      0              0
 
 the counts are the `Done N runs` lines of `logs/<harness>/fuzz-*.log`, and `artifacts/` is empty.
 
+## key generation and signing for falcon-512 and slh-dsa
+
+15 december 2026, same machine and flags, 3600 seconds and three processes a harness. `falcon_diff` makes a key from a fuzzed seed with both implementations and signs a fuzzed message with a fuzzed nonce and signing seed, with PQClean's `randombytes` fed the same bytes. `slhdsa_diff` does the same against slhdsa-c with and without the 16 random bytes. each requires the same public key, secret key and signature bytes and that both verifiers accept.
+
+```
+harness       processes  inputs  disagreements  crashes
+falcon_diff   3          20821   0              0
+slhdsa_diff   3          2613    0              0
+```
+
+the final corpora run 620 of 635 lines of `falcon512.cpp`, 176 of 184 of `falcon512_fft.cpp`, 145 of 148 of `falcon512_fpr.cpp`, 611 of 614 of `falcon512_ntru.cpp` and 289 of 291 of `slhdsa_sha2_128s.cpp`. libFuzzer wrote three slow-unit files for `slhdsa_diff`, which are inputs that took 10 or 11 seconds and not failures.
+
 ## coverage of the final corpus
 
 the corpus each harness ended with was replayed through a build with `-fprofile-instr-generate -fcoverage-mapping` and read with llvm-cov 18.1.3.
@@ -73,6 +85,20 @@ ML-DSA-44  180 passed, 0 failed
 ML-DSA-87  241 passed, 0 failed
 ```
 
+## vectors for falcon-512 and slh-dsa
+
+`vectors/` is three files of `src/test/data` at e2d961b142: the falcon round 3 submission's known answers and the NIST ACVP key generation, signature verification and deterministic signature generation groups for SLH-DSA-SHA2-128s. `python3 kat.py vectors/*.json | build/kat`.
+
+```
+falcon verify 40, slh-dsa keygen 10, slh-dsa sigver 42, slh-dsa siggen 4 passed, 0 failed
+```
+
+the 40 falcon cases are the 20 published signatures in the compressed and in the padded form. falcon key generation and signing from the published seeds need the NIST DRBG and are not run here.
+
+## a second compiler and 32 bits
+
+`replay.sh` builds every harness with `driver.cpp` in place of libFuzzer, replays each corpus and runs the vectors. `./replay.sh gcc g++` and `./replay.sh gcc g++ -m32` with gcc 13.3.0 and the same sanitizers both end with no disagreement in any of the eight harnesses, 180 and 241 wycheproof cases passed and the line above.
+
 ## not done
 
-no audit and no review by anyone outside the project. no proof of memory safety or of constant time, and no proof that the two final comparisons named above cover every byte, which is the one property of the verifiers that a proof can show and a test cannot. falcon-512 key generation and signing and slh-dsa key generation and signing are not compared with anything here, so the 495 lines of `falcon512.cpp` outside verification and the floating point files beside it were not run. no wycheproof or cctv vectors were run for falcon or slh-dsa. one machine, one compiler and one architecture, so no big-endian or 32-bit run.
+no audit and no review by anyone outside the project. no proof of memory safety or of constant time, and no proof that the two final comparisons named above cover every byte, which is the one property of the verifiers that a proof can show and a test cannot. the signing runs are 3600 seconds where the verify runs are 28800. no planted bug was tried against a signer. no big-endian run and no architecture other than x86.

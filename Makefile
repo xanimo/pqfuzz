@@ -70,6 +70,18 @@ $(B)/mkseeds_slhdsa: mkseeds_fs.cpp $(SLH_OWN:%=$(B)/own_%.o)
 
 # Wycheproof ML-DSA verify vectors through the in-house verifier.
 .PHONY: vectors
-vectors: $(B)/wyche44 $(B)/wyche87
+vectors: $(B)/wyche44 $(B)/wyche87 $(B)/kat
 $(B)/wyche%: wyche.cpp $(B)/mldsa%.o $(B)/shake.o
 	$(CXX) $(FLAGS) -fsanitize=fuzzer-no-link -DSET=$* -I$(SRC)/src $^ -o $@
+
+# Key generation and signing for Falcon-512 and SLH-DSA.
+.PHONY: sign
+sign: $(B)/falcon_diff $(B)/slhdsa_diff
+$(B)/falcon_diff: falcon_diff.cpp $(FALCON_OWN:%=$(B)/own_%.o) $(FALCON_REF:%=$(B)/pqcf_%.o) $(B)/pqc_fips202.o
+	$(CXX) $(FLAGS) -fsanitize=fuzzer -I$(SRC)/src $^ -o $@
+$(B)/slhdsa_diff: slhdsa_diff.cpp $(SLH_OWN:%=$(B)/own_%.o) $(SLH_REF:%=$(B)/slhc_%.o)
+	$(CXX) $(FLAGS) -fsanitize=fuzzer -I$(SRC)/src -I$(SLH) $^ -o $@
+
+# Falcon round 3 known answers and SLH-DSA ACVP vectors through the in-house code.
+$(B)/kat: kat.cpp $(B)/own_falcon512.o $(B)/own_falcon512_fft.o $(B)/own_falcon512_fpr.o $(B)/own_falcon512_ntru.o $(B)/own_shake.o $(B)/own_slhdsa_sha2_128s.o $(B)/own_sha256.o $(B)/own_hmac_sha256.o
+	$(CXX) $(FLAGS) -fsanitize=fuzzer-no-link -I$(SRC)/src $^ -o $@

@@ -8,6 +8,8 @@ differential libFuzzer harnesses for the four verifiers in `src/crypto` of xanim
 | mldsa44_verify, mldsa87_verify | verify | same |
 | falcon_verify | Falcon512Verify | PQClean falcon-512 clean 0586a82 |
 | slhdsa_verify | SLHDSASHA2128sVerify | pq-code-package/slhdsa-c 4d41884 |
+| falcon_diff | Falcon512KeyGen, Falcon512Sign | PQClean falcon-512 clean 0586a82 |
+| slhdsa_diff | SLHDSASHA2128sKeyGen, SLHDSASHA2128sSign | pq-code-package/slhdsa-c 4d41884 |
 
 the diff harnesses derive a key from a fuzzed seed, sign, require identical pk, sk and signature bytes, then mutate with weight on the hint region and abort on a differing verdict or on both accepting a changed input. the verify harnesses take raw (pk, ctx, msg, sig) and start from valid tuples written by the mkseeds programs, so they run without a keygen or sign per input. a wrong key or signature length is a rejection by definition where the reference takes a fixed size.
 
@@ -16,9 +18,10 @@ the diff harnesses derive a key from a fuzzed seed, sign, require identical pk, 
 ```
 sudo apt install clang libclang-rt-18-dev
 ./fetch.sh
-make all more vectors
+make all more sign vectors
 ./run.sh 28800
 ./cov.sh
+./replay.sh gcc g++ -m32
 ```
 
 `fetch.sh` puts the references and the wycheproof files in `ref/` at the commits above. `corpus/` is what the run in `EVIDENCE.md` ended with and `logs/` is its output.
