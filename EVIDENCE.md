@@ -85,6 +85,34 @@ ML-DSA-44  180 passed, 0 failed
 ML-DSA-87  241 passed, 0 failed
 ```
 
+## planted bugs in the signers
+
+each change was made to a copy of the source and run under `falcon_diff` or `slhdsa_diff` from the final corpus.
+
+```
+signer   change                                              result
+falcon   FprMul drops the sticky bit before rounding         public key differs, 26 s
+slh-dsa  FORS secret made with the WOTS address type          signature differs, 9 s
+slh-dsa  the caller's 16 random bytes ignored                 signature differs, 111 s
+falcon   sampler table row 3, top word 708981 to 708982      not found, 10882 inputs, 2700 s
+falcon   sampler table row 16, low word 198 to 199           not found, 10789 inputs, 2700 s
+```
+
+the two table changes alter a draw with probability 2^-24 and 2^-72. a signature makes about 1450 draws, so the first is expected once in about 11600 signatures and a longer run would find it, and the second is not findable by any run. the sampler table is therefore in the same position as the final comparisons: its 54 words are checked by reading them against the falcon specification and not by a test.
+
+## verification time
+
+`make build/bench SECP=<a built libsecp256k1 tree>`, gcc 13.3 -O2 without sanitizers, i5-10300H, best of five passes, two runs. each verification parses its key and signature, and the message is a 32-byte digest under the 22-byte context.
+
+```
+algorithm           us/verify      x ecdsa
+ecdsa secp256k1     42.4, 42.7     1.00
+falcon-512          43.2, 45.3     1.02, 1.06
+ml-dsa-44           107.8, 113.7   2.54, 2.66
+ml-dsa-87           298.1, 315.3   7.03, 7.38
+slh-dsa-sha2-128s   667.0, 696.9   15.72, 16.30
+```
+
 ## vectors for falcon-512 and slh-dsa
 
 `vectors/` is three files of `src/test/data` at e2d961b142: the falcon round 3 submission's known answers and the NIST ACVP key generation, signature verification and deterministic signature generation groups for SLH-DSA-SHA2-128s. `python3 kat.py vectors/*.json | build/kat`.
@@ -101,4 +129,4 @@ the 40 falcon cases are the 20 published signatures in the compressed and in the
 
 ## not done
 
-no audit and no review by anyone outside the project. no proof of memory safety or of constant time, and no proof that the two final comparisons named above cover every byte, which is the one property of the verifiers that a proof can show and a test cannot. the signing runs are 3600 seconds where the verify runs are 28800. no planted bug was tried against a signer. no big-endian run and no architecture other than x86.
+no audit and no review by anyone outside the project. no proof of memory safety or of constant time, and no proof that the two final comparisons named above cover every byte, which is the one property of the verifiers that a proof can show and a test cannot. the signing runs are 3600 seconds where the verify runs are 28800. the falcon sampler table has not been compared with the specification by a second reader. no big-endian run and no architecture other than x86.

@@ -1,0 +1,65 @@
+// Times one verification of each algorithm on the consensus message (a 32-byte
+// digest under the 22-byte context) against ECDSA in libsecp256k1.
+// usage: bench. Prints the best of five passes in microseconds.
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include <time.h>
+#include <vector>
+#include <secp256k1.h>
+#include "crypto/falcon512.h"
+#include "crypto/mldsa44.h"
+#include "crypto/mldsa87.h"
+#include "crypto/slhdsa_sha2_128s.h"
+static double now() { timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1e6 + t.tv_nsec / 1e3; }
+template <typename F> static double best(int n, F f)
+{
+    double b = 1e30;
+    for (int pass = 0; pass < 5; pass++) {
+        double t0 = now();
+        for (int i = 0; i < n; i++) if (!f()) { printf("verify failed\n"); return -1; }
+        double t = (now() - t0) / n; if (t < b) b = t;
+    }
+    return b;
+}
+int main()
+{
+    const unsigned char* ctx = (const unsigned char*)"dogecoin-checksigpq-v1";
+    unsigned char dg[32], seed[48]; for (int i = 0; i < 32; i++) dg[i] = (unsigned char)(i * 7 + 1); for (int i = 0; i < 48; i++) seed[i] = (unsigned char)(i + 3);
+
+    secp256k1_context* sc = secp256k1_context_create(SECP256K1_CONTEXT_SIGN | SECP256K1_CONTEXT_VERIFY);
+    secp256k1_pubkey epk; secp256k1_ecdsa_signature esig;
+    secp256k1_ec_pubkey_create(sc, &epk, seed); secp256k1_ecdsa_sign(sc, &esig, dg, seed, NULL, NULL);
+    unsigned char pkser[33], der[72]; size_t pl = 33, dl = 72;
+    secp256k1_ec_pubkey_serialize(sc, pkser, &pl, &epk, SECP256K1_EC_COMPRESSED);
+    secp256k1_ecdsa_signature_serialize_der(sc, der, &dl, &esig);
+    // parse the key and the signature each time, as a script check does
+    double e = best(20000, [&] { secp256k1_pubkey p; secp256k1_ecdsa_signature s;
+        return secp256k1_ec_pubkey_parse(sc, &p, pkser, pl) && secp256k1_ecdsa_signature_parse_der(sc, &s, der, dl) && secp256k1_ecdsa_verify(sc, &s, dg, &p); });
+
+    std::vector<unsigned char> fpk(897), fsk(1281), fsig(752); size_t fl = 0;
+    Falcon512KeyGen(seed, fpk.data(), fsk.data());
+    unsigned char fmsg[56]; fmsg[0] = 0; fmsg[1] = 22; memcpy(fmsg + 2, ctx, 22); memcpy(fmsg + 24, dg, 32);
+    unsigned char nonce[40] = {1}, ss[48] = {2};
+    do { ss[1]++; } while (!Falcon512Sign(fsk.data(), fmsg, 56, nonce, ss, fsig.data(), &fl) || fl > 666);
+    fsig.resize(666, 0); for (size_t i = fl; i < 666; i++) fsig[i] = 0;
+    double f = best(20000, [&] { return Falcon512Verify(fpk.data(), 897, fmsg, 56, fsig.data(), 666); });
+
+    std::vector<unsigned char> p44(1312), s44(2560), g44(2420), p87(2592), s87(4896), g87(4627); unsigned char rnd[32] = {0};
+    MLDSA44KeyGen(seed, p44.data(), s44.data()); MLDSA44Sign(s44.data(), dg, 32, ctx, 22, rnd, g44.data());
+    MLDSA87KeyGen(seed, p87.data(), s87.data()); MLDSA87Sign(s87.data(), dg, 32, ctx, 22, rnd, g87.data());
+    double m44 = best(5000, [&] { return MLDSA44Verify(p44.data(), 1312, dg, 32, ctx, 22, g44.data(), 2420); });
+    double m87 = best(3000, [&] { return MLDSA87Verify(p87.data(), 2592, dg, 32, ctx, 22, g87.data(), 4627); });
+
+    unsigned char hpk[32], hsk[64]; std::vector<unsigned char> hsig(7856);
+    SLHDSASHA2128sKeyGen(seed, hpk, hsk); SLHDSASHA2128sSign(hsk, dg, 32, ctx, 22, NULL, hsig.data());
+    double h = best(300, [&] { return SLHDSASHA2128sVerify(hpk, 32, dg, 32, ctx, 22, hsig.data(), 7856); });
+
+    printf("algorithm           us/verify  x ecdsa  sigops\n");
+    printf("ecdsa secp256k1     %9.1f  %7.2f  1\n", e, 1.0);
+    printf("falcon-512          %9.1f  %7.2f  1\n", f, f / e);
+    printf("ml-dsa-44           %9.1f  %7.2f  3\n", m44, m44 / e);
+    printf("ml-dsa-87           %9.1f  %7.2f  8\n", m87, m87 / e);
+    printf("slh-dsa-sha2-128s   %9.1f  %7.2f  20\n", h, h / e);
+    return 0;
+}
