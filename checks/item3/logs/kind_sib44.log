@@ -1,0 +1,36 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing h_loops44.cpp
+Parsing shake_stub.cpp
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.648s
+GOTO program processing time: 0.033s
+Checking base case, k = 40
+Starting Bounded Model Checking
+Symex completed in: 0.405s (13091 assignments)
+Slicing time: 0.070s (removed 8215 assignments)
+Generated 5061 VCC(s), 234 remaining after simplification (4876 assignments)
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.079s
+Solving with solver Z3 v4.8.12
+Runtime decision procedure: 0.242s
+BMC program time: 0.824s
+No bug has been found in the base case
+Checking forward condition, k = 40
+Starting Bounded Model Checking
+Symex completed in: 0.802s (13130 assignments)
+Slicing time: 0.066s (removed 8215 assignments)
+Generated 5100 VCC(s), 273 remaining after simplification (4915 assignments)
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.078s
+Solving with solver Z3 v4.8.12
+Runtime decision procedure: 0.446s
+The forward condition is unable to prove the property
+Checking inductive step, k = 40
+Starting Bounded Model Checking
+Symex completed in: 16.288s (533131 assignments)
+Slicing time: 11.810s (removed 79178 assignments)
+Generated 192494 VCC(s), 64440 remaining after simplification (453953 assignments)
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 21.629s
+Solving with solver Z3 v4.8.12

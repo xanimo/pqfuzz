@@ -1,0 +1,39 @@
+[sse:info] Load section .tdata (0x00000000004aaf50, 24)
+[sse:info] Load section .got.plt (0x00000000004aefe8, 200)
+[sse:info] Load section .got (0x00000000004aef48, 136)
+[sse:info] Load section .data.rel.ro (0x00000000004aaf80, 16328)
+[sse:info] Load section .data (0x00000000004af0c0, 6696)
+[sse:info] Load section .rodata (0x0000000000482000, 115460)
+[checkct:result] Instruction 0x4018fb has dividend leak (0.067s)
+[sse:info] Empty path worklist: halting ...
+[sse:info] SMT queries
+             Preprocessing simplifications
+               total          1
+               sat            1
+               unsat          0
+               time           0.00
+             
+             Satisfiability queries
+               total          0
+               sat            0
+               unsat          0
+               unknown        0
+               time           0.00
+               average        -nan
+             
+           Exploration
+             total paths                      1
+             completed/cut paths              1
+             pending paths                    0
+             discontinued paths               0
+             failed assertions                0
+             branching points                 0
+             max path depth                   85
+             visited instructions (unrolled)  85
+             visited instructions (static)    85
+             
+           
+[checkct:result] Program status is : insecure (0.067)
+[checkct:info] 1 visited path covering 85 instructions
+[checkct:info] 0 / 0 multiplication checks pass
+[checkct:info] 0 / 1 division checks pass

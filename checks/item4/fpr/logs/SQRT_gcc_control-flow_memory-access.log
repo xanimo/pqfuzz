@@ -1,0 +1,38 @@
+[sse:info] Load section .tdata (0x00000000004a5f50, 24)
+[sse:info] Load section .got.plt (0x00000000004a9fe8, 200)
+[sse:info] Load section .got (0x00000000004a9f48, 144)
+[sse:info] Load section .data.rel.ro (0x00000000004a5f80, 16328)
+[sse:info] Load section .data (0x00000000004aa0c0, 6696)
+[sse:info] Load section .rodata (0x000000000047f000, 115172)
+[sse:info] Empty path worklist: halting ...
+[sse:info] SMT queries
+             Preprocessing simplifications
+               total          1
+               sat            1
+               unsat          0
+               time           0.00
+             
+             Satisfiability queries
+               total          0
+               sat            0
+               unsat          0
+               unknown        0
+               time           0.00
+               average        -nan
+             
+           Exploration
+             total paths                      1
+             completed/cut paths              1
+             pending paths                    0
+             discontinued paths               0
+             failed assertions                0
+             branching points                 54
+             max path depth                   812
+             visited instructions (unrolled)  812
+             visited instructions (static)    70
+             
+           
+[checkct:result] Program status is : secure (0.083)
+[checkct:info] 1 visited path covering 70 instructions
+[checkct:info] 55 / 55 control flow checks pass
+[checkct:info] 7 / 7 memory access checks pass

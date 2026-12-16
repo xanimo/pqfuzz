@@ -1,0 +1,27 @@
+==4329== Memcheck, a memory error detector
+==4329== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==4329== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==4329== Command: decl_out/ct_clang falcon-keygen 5
+==4329== 
+==4329== Conditional jump or move depends on uninitialised value(s)
+==4329==    at 0x11A044: SmallPoly (decl/src/crypto/falcon512.cpp:772)
+==4329==    by 0x11A044: DrawFG (???:793)
+==4329==    by 0x11A044: Falcon512KeyGen(unsigned char const*, unsigned char*, unsigned char*) (???:859)
+==4329==    by 0x1093E8: main (ct.cpp:78)
+==4329== 
+==4329== Conditional jump or move depends on uninitialised value(s)
+==4329==    at 0x11A104: SmallPoly (decl/src/crypto/falcon512.cpp:772)
+==4329==    by 0x11A104: DrawFG (???:794)
+==4329==    by 0x11A104: Falcon512KeyGen(unsigned char const*, unsigned char*, unsigned char*) (???:859)
+==4329==    by 0x1093E8: main (ct.cpp:78)
+==4329== 
+==4329== 
+==4329== HEAP SUMMARY:
+==4329==     in use at exit: 0 bytes in 0 blocks
+==4329==   total heap usage: 10,014 allocs, 10,014 frees, 8,809,084 bytes allocated
+==4329== 
+==4329== All heap blocks were freed -- no leaks are possible
+==4329== 
+==4329== Use --track-origins=yes to see where uninitialised values come from
+==4329== For lists of detected and suppressed errors, rerun with: -s
+==4329== ERROR SUMMARY: 210 errors from 2 contexts (suppressed: 0 from 0)

@@ -1,0 +1,122 @@
+==3330== Memcheck, a memory error detector
+==3330== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==3330== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==3330== Command: out/ct_clang mldsa87 2
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110E48: (anonymous namespace)::SampleInBall(unsigned int*, unsigned char const*) (pqfuzz/src/crypto/mldsa_impl.h:244)
+==3330==    by 0x10FE7E: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:472)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Use of uninitialised value of size 8
+==3330==    at 0x110E4A: (anonymous namespace)::SampleInBall(unsigned int*, unsigned char const*) (pqfuzz/src/crypto/mldsa_impl.h:246)
+==3330==    by 0x10FE7E: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:472)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110121: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:485)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110447: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:503)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110821: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:520)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110A25: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:532)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110A36: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:532)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110A75: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:532)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110A86: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:532)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110AC5: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:532)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110AD6: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:532)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110B15: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:532)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110B26: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:532)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110B65: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:532)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110B76: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:532)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110BB5: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:532)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110BC6: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:532)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110C05: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:532)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110C16: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:532)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110C55: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:532)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== Conditional jump or move depends on uninitialised value(s)
+==3330==    at 0x110C66: MLDSA87Sign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/mldsa_impl.h:532)
+==3330==    by 0x109DD7: mldsa<2592UL, 4896UL, 4627UL, &MLDSA87KeyGen, &MLDSA87Sign> (ct.cpp:38)
+==3330==    by 0x109DD7: main (ct.cpp:53)
+==3330== 
+==3330== 
+==3330== HEAP SUMMARY:
+==3330==     in use at exit: 0 bytes in 0 blocks
+==3330==   total heap usage: 2 allocs, 2 frees, 77,824 bytes allocated
+==3330== 
+==3330== All heap blocks were freed -- no leaks are possible
+==3330== 
+==3330== Use --track-origins=yes to see where uninitialised values come from
+==3330== For lists of detected and suppressed errors, rerun with: -s
+==3330== ERROR SUMMARY: 4608 errors from 21 contexts (suppressed: 0 from 0)

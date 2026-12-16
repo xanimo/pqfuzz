@@ -1,0 +1,35 @@
+[sse:info] Load section .tdata (0x00000000004ccc68, 24)
+[sse:info] Load section .got.plt (0x00000000004d1fe8, 168)
+[sse:info] Load section .got (0x00000000004d1f48, 144)
+[sse:info] Load section .data.rel.ro (0x00000000004ccca0, 21160)
+[sse:info] Load section .data (0x00000000004d20a0, 14608)
+[sse:info] Load section rodata.cst32 (0x00000000004b8860, 96)
+[sse:info] Load section .rodata (0x000000000049b000, 120912)
+[sse:info] Empty path worklist: halting ...
+[sse:info] SMT queries
+             Preprocessing simplifications
+               total          6137
+               sat            6137
+               unsat          0
+               time           0.00
+             
+             Satisfiability queries
+               total          1
+               sat            0
+               unsat          1
+               unknown        0
+               time           0.01
+               average        0.01
+             
+           Exploration
+             total paths                      1
+             completed/cut paths              1
+             pending paths                    0
+             discontinued paths               0
+             failed assertions                0
+             branching points                 72006
+             max path depth                   88816
+             visited instructions (unrolled)  88816
+             visited instructions (static)    704
+             
+           

@@ -1,0 +1,247 @@
+diff -ru /work/pqfuzz/src/crypto/falcon512.cpp decl/src/crypto/falcon512.cpp
+--- /work/pqfuzz/src/crypto/falcon512.cpp	2026-12-15 22:28:05.322332234 +0000
++++ decl/src/crypto/falcon512.cpp	2026-12-16 00:19:31.769111857 +0000
+@@ -4,6 +4,8 @@
+ // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+ 
+ #include "crypto/falcon512.h"
++#include <valgrind/memcheck.h>
++#define CT_PUBLIC(p, n) VALGRIND_MAKE_MEM_DEFINED((p), (n))
+ 
+ #include "crypto/falcon512_fft.h"
+ #include "crypto/falcon512_ntru.h"
+@@ -401,6 +403,7 @@
+     do {
+         i -= 8;
+         w = p.U8() - ((uint32_t)(z >> i) & 0xff);
++        CT_PUBLIC(&w, sizeof w);
+     } while (!w && i > 0);
+     return (w >> 31) != 0;
+ }
+@@ -610,8 +613,11 @@
+     DecodeSmall(s.f, key, 6, bad);
+     DecodeSmall(s.g, key, 6, bad);
+     DecodeSmall(s.F, key, 8, bad);
++    CT_PUBLIC(&bad, sizeof bad);
+     if (bad) return false;
+-    if (!SolveG(s.G, s.f, s.g, s.F)) return false;
++    bool okG = SolveG(s.G, s.f, s.g, s.F);
++    CT_PUBLIC(&okG, sizeof okG);
++    if (!okG) return false;
+ 
+     HashToPointCT(s.c, nonce, msg, msglen);
+ 
+@@ -689,9 +695,11 @@
+             norm += (uint32_t)z * (uint32_t)z;
+             high |= norm;
+         }
+-        const bool fShort = ((high >> 31) == 0) & (norm <= BOUND);
++        bool fShort = ((high >> 31) == 0) & (norm <= BOUND);
++        CT_PUBLIC(&fShort, sizeof fShort);
+         if (fShort) break;
+     }
++    CT_PUBLIC(s.s2, sizeof s.s2);
+ 
+     sig[0] = 0x30 + LOGN;
+     memcpy(sig + 1, nonce, NONCE);
+@@ -758,9 +766,12 @@
+     unsigned int parity = 0;
+     for (unsigned int i = 0; i < N; i++) {
+         int v;
++        bool again;
+         do {
+             v = SmallGauss(rng);
+-        } while (v < -127 || v > 127 || (i == N - 1 && ((parity ^ (unsigned int)v) & 1) == 0));
++            again = v < -127 || v > 127 || (i == N - 1 && ((parity ^ (unsigned int)v) & 1) == 0);
++            CT_PUBLIC(&again, sizeof again);
++        } while (again);
+         parity ^= (unsigned int)v & 1;
+         p[i] = (int8_t)v;
+     }
+@@ -787,7 +798,9 @@
+             wide |= ((uint32_t)(f[i] + 31) | (uint32_t)(31 - f[i]) | (uint32_t)(g[i] + 31) | (uint32_t)(31 - g[i])) >> 31;
+             norm += (uint32_t)(f[i] * f[i]) + (uint32_t)(g[i] * g[i]);
+         }
+-        if (wide | (norm >= 16823)) continue;
++        uint32_t rej1 = wide | (norm >= 16823);
++        CT_PUBLIC(&rej1, sizeof rej1);
++        if (rej1) continue;
+ 
+         for (unsigned int i = 0; i < N; i++) {
+             t.a[i] = FprOf(f[i]);
+@@ -809,7 +822,9 @@
+             bnorm = FprAdd(bnorm, FprSqr(t.a[i]));
+             bnorm = FprAdd(bnorm, FprSqr(t.b[i]));
+         }
+-        if (!FprLt(bnorm, BNORM_MAX)) continue;
++        int rej2 = !FprLt(bnorm, BNORM_MAX);
++        CT_PUBLIC(&rej2, sizeof rej2);
++        if (rej2) continue;
+ 
+         uint32_t zero = 0;
+         for (unsigned int i = 0; i < N; i++) {
+@@ -822,6 +837,7 @@
+             zero |= (t.d[i] - 1) >> 31;
+             h[i] = MulQ(h[i], PowQ(t.d[i], Q - 2));
+         }
++        CT_PUBLIC(&zero, sizeof zero);
+         if (zero) continue;
+         InvNTT(h);
+         return;
+@@ -838,9 +854,12 @@
+     } t;
+     CShake rng(CShake::SHAKE256_RATE);
+     rng.Absorb(seed, FALCON512_SIGN_SEED_BYTES);
++    bool solved;
+     do {
+         DrawFG(rng, t.f, t.g, t.h);
+-    } while (!Falcon512SolveNTRU(t.F, t.G, t.f, t.g));
++        solved = Falcon512SolveNTRU(t.F, t.G, t.f, t.g);
++        CT_PUBLIC(&solved, sizeof solved);
++    } while (!solved);
+ 
+     // sk: f and g in six bits each, F in eight. pk: h in fourteen.
+     unsigned char* out = sk;
+diff -ru /work/pqfuzz/src/crypto/falcon512_ntru.cpp decl/src/crypto/falcon512_ntru.cpp
+--- /work/pqfuzz/src/crypto/falcon512_ntru.cpp	2026-12-15 22:28:05.322332234 +0000
++++ decl/src/crypto/falcon512_ntru.cpp	2026-12-16 00:19:31.765117469 +0000
+@@ -4,6 +4,8 @@
+ // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+ 
+ #include "crypto/falcon512_ntru.h"
++#include <valgrind/memcheck.h>
++#define CT_PUBLIC(p, n) VALGRIND_MAKE_MEM_DEFINED((p), (n))
+ 
+ #include "crypto/falcon512_fft.h"
+ 
+@@ -500,6 +502,7 @@
+         uint32_t bad = Narrow(Ft.data(), llen, w.data(), wide, n, false);
+         Lift(w.data(), wide, Gd.data(), dlen, ft.data(), slen, n);
+         bad |= Narrow(Gt.data(), llen, w.data(), wide, n, false);
++        CT_PUBLIC(&bad, sizeof bad);
+         if (bad) return false;
+     }
+ 
+@@ -557,6 +560,7 @@
+             bad |= (uint32_t)(1 - (FprLt(PTWO31M1 | NEG, xv) & FprLt(xv, PTWO31M1)));
+             k[i] = (int32_t)FprRint(xv);
+         }
++        CT_PUBLIC(&bad, sizeof bad);
+         if (bad) return false;
+         if (trace) trace(ctx, depth, scaleK, FGlen, k.data(), n);
+ 
+@@ -605,6 +609,7 @@
+         uint32_t bad = Narrow(Ft.data(), llen, w.data(), wide, n, false);
+         Lift(w.data(), wide, Gd.data(), dlen, ft.data(), slen, n);
+         bad |= Narrow(Gt.data(), llen, w.data(), wide, n, false);
++        CT_PUBLIC(&bad, sizeof bad);
+         if (bad) return false;
+     }
+ 
+@@ -631,6 +636,7 @@
+         bad |= (uint32_t)(1 - (FprLt(z, PTWO63) & FprLt(PTWO63 | NEG, z)));
+         rt5[i] = FprOf(FprRint(z));
+     }
++    CT_PUBLIC(&bad, sizeof bad);
+     if (bad) return false;
+     FalconFFT(rt5.data(), logn);
+ 
+@@ -838,14 +844,19 @@
+         uint32_t bad = Narrow(fd[d + 1].data(), next, w.data(), wide, n / 2, d + 1 == LOGN);
+         FieldNorm(w.data(), wide, gd[d].data(), n, len);
+         bad |= Narrow(gd[d + 1].data(), next, w.data(), wide, n / 2, d + 1 == LOGN);
++        CT_PUBLIC(&bad, sizeof bad);
+         if (bad) return false;
+     }
+ 
+     // Depth 9: f_9 G - g_9 F = 1, scaled by q.
+     const size_t deep = SMALL[LOGN];
+     Limbs Fd(deep), Gd(deep);
+-    if (!Bezout(Gd.data(), Fd.data(), fd[LOGN].data(), gd[LOGN].data(), deep)) return false;
+-    if (MulSmall(Fd.data(), deep, Q) | MulSmall(Gd.data(), deep, Q)) return false;
++    bool okB = Bezout(Gd.data(), Fd.data(), fd[LOGN].data(), gd[LOGN].data(), deep);
++    CT_PUBLIC(&okB, sizeof okB);
++    if (!okB) return false;
++    Limb carry = MulSmall(Fd.data(), deep, Q) | MulSmall(Gd.data(), deep, Q);
++    CT_PUBLIC(&carry, sizeof carry);
++    if (carry) return false;
+ 
+     for (unsigned int depth = LOGN - 1; depth >= 2; depth--) {
+         Limbs Fn, Gn;
+diff -ru /work/pqfuzz/src/crypto/mldsa_impl.h decl/src/crypto/mldsa_impl.h
+--- /work/pqfuzz/src/crypto/mldsa_impl.h	2026-12-15 22:28:05.322332234 +0000
++++ decl/src/crypto/mldsa_impl.h	2026-12-16 00:19:31.716102993 +0000
+@@ -6,6 +6,8 @@
+ // mldsa44.cpp and mldsa87.cpp, which define MLDSA_MODE and include its header.
+ 
+ #include "crypto/shake.h"
++#include <valgrind/memcheck.h>
++#define CT_PUBLIC(p, n) VALGRIND_MAKE_MEM_DEFINED((p), (n))
+ 
+ #include <stdint.h>
+ #include <string.h>
+@@ -469,6 +471,7 @@
+             wipe(enc, 0, sizeof(enc));
+         }
+         hc.Squeeze(sig, CTILDE);
++        CT_PUBLIC(sig, CTILDE);
+         SampleInBall(st.c, sig);
+         NTT(st.c);
+ 
+@@ -482,6 +485,7 @@
+                 st.z[r][j] = AddQ(st.z[r][j], st.y[r][j]);
+             reject |= Exceeds(st.z[r], GAMMA1 - BETA);
+         }
++        CT_PUBLIC(&reject, sizeof reject);
+         if (reject) continue;
+ 
+         // r = w - c s2, and its low bits must stay clear of the rounding boundary.
+@@ -500,6 +504,7 @@
+             wipe(cs2, 0, sizeof(cs2));
+             wipe(low, 0, sizeof(low));
+         }
++        CT_PUBLIC(&reject, sizeof reject);
+         if (reject) continue;
+ 
+         // h = MakeHint(-c t0, w - c s2 + c t0)
+@@ -517,9 +522,12 @@
+                 ones += hint[r][j];
+             }
+         }
++        CT_PUBLIC(&reject, sizeof reject);
++        CT_PUBLIC(&ones, sizeof ones);
+         if (reject || ones > OMEGA) continue;
+         break;
+     }
++    CT_PUBLIC(hint, sizeof hint);
+ 
+     // sigEncode(c~, z, h)
+     for (unsigned int r = 0; r < L; r++)
+diff -ru /work/pqfuzz/src/crypto/slhdsa_sha2_128s.cpp decl/src/crypto/slhdsa_sha2_128s.cpp
+--- /work/pqfuzz/src/crypto/slhdsa_sha2_128s.cpp	2026-12-15 22:28:05.322332234 +0000
++++ decl/src/crypto/slhdsa_sha2_128s.cpp	2026-12-16 00:19:31.720859232 +0000
+@@ -3,6 +3,8 @@
+ // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+ 
+ #include "crypto/slhdsa_sha2_128s.h"
++#include <valgrind/memcheck.h>
++#define CT_PUBLIC(p, n) VALGRIND_MAKE_MEM_DEFINED((p), (n))
+ 
+ #include "crypto/hmac_sha256.h"
+ #include "crypto/sha256.h"
+@@ -312,6 +314,7 @@
+     if (msglen) prf.Write(msg, msglen);
+     prf.Finalize(mac);
+     memcpy(sig, mac, N);
++    CT_PUBLIC(sig, N);
+     wipe(mac, 0, sizeof(mac));
+ 
+     unsigned char digest[CSHA256::OUTPUT_SIZE];
+@@ -334,6 +337,7 @@
+         Adrs layer;
+         layer.SetLayer(j);
+         layer.SetTree(idxTree);
++        CT_PUBLIC(node, N);
+         XmssSign(ht + j * XMSS_BYTES, node, idxLeaf, skSeed, hash, layer);
+         if (j + 1 < LAYERS) XmssPkFromSig(node, idxLeaf, ht + j * XMSS_BYTES, hash, layer);
+         idxLeaf = (uint32_t)(idxTree & ((1u << HP) - 1));

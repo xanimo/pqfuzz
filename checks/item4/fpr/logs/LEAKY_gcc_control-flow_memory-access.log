@@ -1,0 +1,40 @@
+[sse:info] Load section .tdata (0x00000000004a5f50, 24)
+[sse:info] Load section .got.plt (0x00000000004a9fe8, 200)
+[sse:info] Load section .got (0x00000000004a9f48, 144)
+[sse:info] Load section .data.rel.ro (0x00000000004a5f80, 16328)
+[sse:info] Load section .data (0x00000000004aa0c0, 6696)
+[sse:info] Load section .rodata (0x000000000047f000, 115204)
+[checkct:result] Instruction 0x401754 has control flow leak (0.042s)
+[checkct:result] Instruction 0x401767 has memory access leak (0.051s)
+[sse:info] Empty path worklist: halting ...
+[sse:info] SMT queries
+             Preprocessing simplifications
+               total          1
+               sat            1
+               unsat          0
+               time           0.00
+             
+             Satisfiability queries
+               total          1
+               sat            1
+               unsat          0
+               unknown        0
+               time           0.01
+               average        0.01
+             
+           Exploration
+             total paths                      2
+             completed/cut paths              2
+             pending paths                    0
+             discontinued paths               0
+             failed assertions                0
+             branching points                 1
+             max path depth                   15
+             visited instructions (unrolled)  19
+             visited instructions (static)    15
+             
+           
+[checkct:result] Program status is : insecure (0.051)
+[checkct:info] 2 visited paths covering 15 instructions
+[checkct:info] 0 / 1 control flow checks pass
+[checkct:info] 8 / 9 memory access checks pass

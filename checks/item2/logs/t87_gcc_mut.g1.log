@@ -1,0 +1,41 @@
+[sse:info] Load section .tdata (0x00000000004b7f68, 24)
+[sse:info] Load section .got.plt (0x00000000004bcfe8, 168)
+[sse:info] Load section .got (0x00000000004bcf48, 144)
+[sse:info] Load section .data.rel.ro (0x00000000004b7fa0, 20392)
+[sse:info] Load section .data (0x00000000004bd0a0, 13944)
+[sse:info] Load section rodata.cst32 (0x00000000004ab360, 96)
+[sse:info] Load section .rodata (0x000000000048e000, 119632)
+[sse:result] Path 0 reached address 0x41bdc0 (<exit>) (0 to go)
+[sse:result] Model @ 0x41bdc0 (<exit>)
+             --- Model ---
+             # Variables
+             c2v!b : 0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+             sig0!1 : 0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+             
+[sse:info] SMT queries
+             Preprocessing simplifications
+               total          680
+               sat            680
+               unsat          0
+               time           0.00
+             
+             Satisfiability queries
+               total          1
+               sat            1
+               unsat          0
+               unknown        0
+               time           0.01
+               average        0.01
+             
+           Exploration
+             total paths                      1
+             completed/cut paths              0
+             pending paths                    1
+             discontinued paths               0
+             failed assertions                0
+             branching points                 159525
+             max path depth                   1391801
+             visited instructions (unrolled)  1391801
+             visited instructions (static)    3758
+             
+           

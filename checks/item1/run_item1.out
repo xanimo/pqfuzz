@@ -1,0 +1,17 @@
+/work/item1/out_s390x_ubsan/verify44: ELF 64-bit MSB pie executable, IBM S/390
+== corpus replay
+verify44: files=132 exit x86_64=0 s390x=0 own_accepts=64 disagreements=0 logs identical
+verify87: files=150 exit x86_64=0 s390x=0 own_accepts=64 disagreements=0 logs identical
+diff44: files=797 exit x86_64=0 s390x=0 own_accepts=850 disagreements=0 logs identical
+diff87: files=410 exit x86_64=0 s390x=0 own_accepts=579 disagreements=0 logs identical
+falcon: files=268 exit x86_64=0 s390x=0 own_accepts=96 disagreements=0 logs identical
+slhdsa: files=75 exit x86_64=0 s390x=0 own_accepts=12 disagreements=0 logs identical
+== wycheproof
+wyche44: x86_64 exit=0: 180 passed, 0 failed
+wyche44: s390x  exit=0: 180 passed, 0 failed
+wyche44: outputs identical
+wyche87: x86_64 exit=0: 241 passed, 0 failed
+wyche87: s390x  exit=0: 241 passed, 0 failed
+wyche87: outputs identical
+== negative control: s390x build of verify44 with SHAKE lanes copied in host order
+negative control exit=134 DISAGREE: in-house=0 reference=1 pklen=1312 siglen=2420 ctxlen=0 mlen=0

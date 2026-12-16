@@ -48,4 +48,4 @@ ML-DSA-87  241 passed, 0 failed
 
 ## results
 
-`EVIDENCE.md` records the 28800 second run, the coverage of the final corpus, the planted bugs for all three algorithms and what was not done.
+`EVIDENCE.md` records the 28800 second run, the coverage of the final corpus, the planted bugs for all three algorithms and what was not done. `checks/` has a big-endian replay, proofs of the final comparisons, memory safety checks of the verifiers and constant-time checks of the signers.

@@ -1,0 +1,19 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing h_loops.cpp
+Parsing shake_stub.cpp
+Parsing /work/pqfuzz/src/crypto/falcon512_fft.cpp
+Parsing /work/pqfuzz/src/crypto/falcon512_fpr.cpp
+Parsing /work/pqfuzz/src/crypto/falcon512_ntru.cpp
+Converting
+WARNING: no definition for external symbol program_invocation_name declared at file /usr/include/errno.h line 45 column 1
+WARNING: no definition for external symbol program_invocation_short_name declared at file /usr/include/errno.h line 46 column 1
+WARNING: no definition for external symbol stdin declared at file /esbmc-vfs/libc/headers/stdio.h line 29 column 1
+WARNING: no definition for external symbol stdout declared at file /esbmc-vfs/libc/headers/stdio.h line 30 column 1
+WARNING: no definition for external symbol stderr declared at file /esbmc-vfs/libc/headers/stdio.h line 31 column 1
+Generating GOTO Program
+GOTO program creation time: 1.898s
+Summarised 1 array loop(s)
+GOTO program processing time: 0.116s
+Field-sensitive SSA splits 13 struct object(s)
+Starting Bounded Model Checking
+./run_ms.sh: line 17:  8830 Killed                  /work/esbmc/build/src/esbmc/esbmc -DHAVE_CONFIG_H -I/work/pqfuzz/cfg -I/work/pqfuzz/cfg/config -I/work/pqfuzz/src --std c++17 --bitwuzllob --bitwuzllob-prog 'bitwuzla %f' --result-only -DSTUB_TERMINATING --no-bounds-check --no-pointer-check --no-div-by-zero-check --no-align-check h_loops.cpp shake_stub.cpp -DDECOMP /work/pqfuzz/src/crypto/falcon512_fft.cpp /work/pqfuzz/src/crypto/falcon512_fpr.cpp /work/pqfuzz/src/crypto/falcon512_ntru.cpp --unwind 520 --unwindset 135:18

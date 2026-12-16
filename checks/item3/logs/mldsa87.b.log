@@ -1,0 +1,18 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing h_mldsa_ms.cpp
+Parsing /work/pqfuzz/src/crypto/mldsa87.cpp
+Parsing shake_stub.cpp
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.645s
+GOTO program processing time: 0.018s
+Field-sensitive SSA splits 3 struct object(s)
+Starting Bounded Model Checking
+WARNING: constant propagation gave up on a `with` chain past 1024 symbolic updates; a loop bounded by a value held in the same object may not be unwound to completion
+Symex completed in: 302.579s (1426958 assignments)
+Caching time: 96.519s (removed 10580 assertions)
+Slicing time: 16.354s (removed 1120115 assignments)
+Generated 964366 VCC(s), 121079 remaining after simplification (296263 assignments)
+Using external solver cmd 'z3 -in' with PID 8110
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+./run_ms.sh: line 17:  8082 Killed                  /work/esbmc/build/src/esbmc/esbmc -DHAVE_CONFIG_H -I/work/pqfuzz/cfg -I/work/pqfuzz/cfg/config -I/work/pqfuzz/src --std c++17 --bitwuzllob --bitwuzllob-prog 'bitwuzla %f' --bitwuzllob-model-prog 'z3 -in' --no-unwinding-assertions h_mldsa_ms.cpp /work/pqfuzz/src/crypto/mldsa87.cpp shake_stub.cpp -DSET=87 -DSTUB_REJ_ACCEPT --unwind 260 --unwindset 107:6,108:3

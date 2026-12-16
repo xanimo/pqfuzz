@@ -74,7 +74,7 @@ slh-dsa   last byte of the root not compared          not found                 
 
 the last change is not found because the root is hashed into the slh-dsa message digest, so changing the key's last byte changes every index and the signature fails in both. an input that separates the two verifiers is a signature whose computed root matches the key in 15 bytes of 16, which is a forgery against 120 bits, so no test finds this change and only reading the comparison does. the 12 accepted corpus inputs with that key byte flipped are rejected by both.
 
-ml-dsa has a comparison of the same kind, where the challenge hash recomputed at the end is compared with the one in the signature and the challenge is derived from that one. the two loops are `slhdsa_sha2_128s.cpp` lines 392 to 394 over 16 bytes and `mldsa_impl.h` lines 601 to 603 over 32 bytes for ml-dsa-44 and 64 for ml-dsa-87, and no run here tests their bounds.
+ml-dsa has a comparison of the same kind, where the challenge hash recomputed at the end is compared with the one in the signature and the challenge is derived from that one. the two loops are `slhdsa_sha2_128s.cpp` lines 392 to 394 over 16 bytes and `mldsa_impl.h` lines 601 to 603 over 32 bytes for ml-dsa-44 and 64 for ml-dsa-87. no run here tests their bounds, and the section on checks other than runs proves them.
 
 ## wycheproof
 
@@ -128,6 +128,18 @@ the 40 falcon cases are the 20 published signatures in the compressed and in the
 
 `replay.sh` builds every harness with `driver.cpp` in place of libFuzzer, replays each corpus and runs the vectors. `./replay.sh gcc g++` and `./replay.sh gcc g++ -m32` with gcc 13.3.0 and the same sanitizers both end with no disagreement in any of the eight harnesses, 180 and 241 wycheproof cases passed and the line above.
 
+## checks other than runs
+
+`checks/REPORT.md` has the commands, tool versions, output and assumptions for the four below, and `checks/item1` to `checks/item4` have the scripts and logs. they were made at 6122c2c in an ubuntu 24.04 container, and `src` and the verify harnesses are unchanged since.
+
+big-endian: every corpus file of the four verify and two ml-dsa diff harnesses and the wycheproof vectors replayed on s390x under qemu-user with UBSan, with per-file verdicts identical to x86_64 and 180 of 180 and 241 of 241 passing. a build with the SHAKE lanes copied in host order disagrees on the first file.
+
+the two final comparisons: binsec 0.11.3 on the binaries compiled from the unmodified files with g++ and clang++ at -O2 finds no path where the return value differs from equality of all 32, 64 or 16 bytes. a build with either bound reduced by one gives a counterexample in the skipped byte.
+
+memory safety of the verifiers, with ESBMC 8.8.0 and the hash functions replaced by stubs that write arbitrary output. `MLDSA44Verify` and `MLDSA87Verify` are proven at every length the harness passes with the two hash-driven loops cut at 6 blocks and 3 draws, and those loops are proven alone at 60 blocks and 16 draws. for slh-dsa `MessageDigest`, `ForsPkFromSig` and `XmssPkFromSig` are proven alone, and their composition and the `std::vector` wrapper are argued in writing. for falcon the key decode and `HashToPoint` are proven alone, and `Decompress` and the body of `Falcon512Verify` are argued in writing since neither fits in 8 GB.
+
+constant time of the signers: valgrind memcheck with the secret key and the signing randomness marked undefined, over 2 signings or key generations a function with gcc and clang. every report was read against the source and is a rejection outcome, a value that is in the signature, or a gcc stack slot reused for a constant. in a copy with those 19 points marked public, memcheck over 5 runs a function reports nothing for the four signers and one line for falcon key generation, which is the redraw condition already on the list. binsec checkct finds the eleven functions of `falcon512_fpr.cpp` free of secret-dependent branches and addresses on every path. the memcheck runs were repeated on the machine of the fuzz runs with gcc 13.3, clang 18.1.3 and valgrind 3.22.0 and gave the same counts.
+
 ## not done
 
-no audit and no review by anyone outside the project. no proof of memory safety or of constant time, and no proof that the two final comparisons named above cover every byte, which is the one property of the verifiers that a proof can show and a test cannot. the falcon sampler table is compared with PQClean's and not with the specification. no big-endian run and no architecture other than x86.
+no audit and no review by anyone outside the project. the big-endian replay, the binsec runs and the ESBMC runs were not repeated on a second machine. memory safety is not machine-proven for the composition of the slh-dsa verifier, for falcon's `Decompress` or for the body of `Falcon512Verify`, nor past the stated loop bounds in ml-dsa. constant time of the signers is tested on the paths a few signings took and proven only for `falcon512_fpr.cpp`, on x86_64 only, and the hash functions are in neither check. the comparison proofs are for gcc and clang at -O2 on x86_64. the falcon sampler table is compared with PQClean's and not with the specification. no real big-endian hardware.

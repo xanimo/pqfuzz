@@ -1,0 +1,67 @@
+==3340== Memcheck, a memory error detector
+==3340== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==3340== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==3340== Command: out/ct_clang slhdsa 2
+==3340== 
+==3340== Use of uninitialised value of size 8
+==3340==    at 0x113800: Climb (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:80)
+==3340==    by 0x113800: (anonymous namespace)::ForsPkFromSig(unsigned char*, unsigned char const*, unsigned char const*, (anonymous namespace)::Hasher const&, (anonymous namespace)::Adrs) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:107)
+==3340==    by 0x112D74: SLHDSASHA2128sSignInternal(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:329)
+==3340==    by 0x113F74: SLHDSASHA2128sSign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:357)
+==3340==    by 0x10A0B7: main (ct.cpp:64)
+==3340== 
+==3340== Use of uninitialised value of size 8
+==3340==    at 0x11380B: Climb (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:81)
+==3340==    by 0x11380B: (anonymous namespace)::ForsPkFromSig(unsigned char*, unsigned char const*, unsigned char const*, (anonymous namespace)::Hasher const&, (anonymous namespace)::Adrs) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:107)
+==3340==    by 0x112D74: SLHDSASHA2128sSignInternal(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:329)
+==3340==    by 0x113F74: SLHDSASHA2128sSign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:357)
+==3340==    by 0x10A0B7: main (ct.cpp:64)
+==3340== 
+==3340== Conditional jump or move depends on uninitialised value(s)
+==3340==    at 0x113312: XmssSign (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:214)
+==3340==    by 0x113312: SLHDSASHA2128sSignInternal(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:337)
+==3340==    by 0x113F74: SLHDSASHA2128sSign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:357)
+==3340==    by 0x10A0B7: main (ct.cpp:64)
+==3340== 
+==3340== Conditional jump or move depends on uninitialised value(s)
+==3340==    at 0x1133DC: XmssSign (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:214)
+==3340==    by 0x1133DC: SLHDSASHA2128sSignInternal(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:337)
+==3340==    by 0x113F74: SLHDSASHA2128sSign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:357)
+==3340==    by 0x10A0B7: main (ct.cpp:64)
+==3340== 
+==3340== Conditional jump or move depends on uninitialised value(s)
+==3340==    at 0x113BA8: (anonymous namespace)::XmssPkFromSig(unsigned char*, unsigned int, unsigned char const*, (anonymous namespace)::Hasher const&, (anonymous namespace)::Adrs) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:141)
+==3340==    by 0x1134CE: SLHDSASHA2128sSignInternal(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:338)
+==3340==    by 0x113F74: SLHDSASHA2128sSign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:357)
+==3340==    by 0x10A0B7: main (ct.cpp:64)
+==3340== 
+==3340== Conditional jump or move depends on uninitialised value(s)
+==3340==    at 0x113C60: (anonymous namespace)::XmssPkFromSig(unsigned char*, unsigned int, unsigned char const*, (anonymous namespace)::Hasher const&, (anonymous namespace)::Adrs) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:141)
+==3340==    by 0x1134CE: SLHDSASHA2128sSignInternal(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:338)
+==3340==    by 0x113F74: SLHDSASHA2128sSign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:357)
+==3340==    by 0x10A0B7: main (ct.cpp:64)
+==3340== 
+==3340== Use of uninitialised value of size 8
+==3340==    at 0x113D7B: Climb (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:80)
+==3340==    by 0x113D7B: (anonymous namespace)::XmssPkFromSig(unsigned char*, unsigned int, unsigned char const*, (anonymous namespace)::Hasher const&, (anonymous namespace)::Adrs) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:154)
+==3340==    by 0x1134CE: SLHDSASHA2128sSignInternal(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:338)
+==3340==    by 0x113F74: SLHDSASHA2128sSign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:357)
+==3340==    by 0x10A0B7: main (ct.cpp:64)
+==3340== 
+==3340== Use of uninitialised value of size 8
+==3340==    at 0x113D8F: Climb (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:81)
+==3340==    by 0x113D8F: (anonymous namespace)::XmssPkFromSig(unsigned char*, unsigned int, unsigned char const*, (anonymous namespace)::Hasher const&, (anonymous namespace)::Adrs) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:154)
+==3340==    by 0x1134CE: SLHDSASHA2128sSignInternal(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:338)
+==3340==    by 0x113F74: SLHDSASHA2128sSign(unsigned char const*, unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char const*, unsigned char*) (pqfuzz/src/crypto/slhdsa_sha2_128s.cpp:357)
+==3340==    by 0x10A0B7: main (ct.cpp:64)
+==3340== 
+==3340== 
+==3340== HEAP SUMMARY:
+==3340==     in use at exit: 0 bytes in 0 blocks
+==3340==   total heap usage: 4 allocs, 4 frees, 77,894 bytes allocated
+==3340== 
+==3340== All heap blocks were freed -- no leaks are possible
+==3340== 
+==3340== Use --track-origins=yes to see where uninitialised values come from
+==3340== For lists of detected and suppressed errors, rerun with: -s
+==3340== ERROR SUMMARY: 8668 errors from 8 contexts (suppressed: 0 from 0)

@@ -1,0 +1,52 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing h_mldsa_ms.cpp
+Parsing /work/pqfuzz/src/crypto/mldsa87.cpp
+Parsing shake_stub.cpp
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.715s
+GOTO program processing time: 0.020s
+Field-sensitive SSA splits 3 struct object(s)
+Starting Bounded Model Checking
+WARNING: constant propagation gave up on a `with` chain past 1024 symbolic updates; a loop bounded by a value held in the same object may not be unwound to completion
+Symex completed in: 268.515s (1257331 assignments)
+Caching time: 0.216s (removed 0 assertions)
+Slicing time: 10.972s (removed 1139399 assignments)
+Generated 79999 VCC(s), 0 remaining after simplification (117932 assignments)
+BMC program time: 280.602s
+
+** Results:
+/work/pqfuzz/src/crypto/mldsa_impl.h, function MLDSA87Verify
+  PASSED       [MLDSA87Verify.array-bounds-violated.1]             line 555  array bounds violated: array `z' upper bound
+  PASSED       [MLDSA87Verify.array-bounds-violated.2]             line 555  array bounds violated: array `z'[] upper bound
+  PASSED       [MLDSA87Verify.pointer-arithmetic-out-of-bounds.1]  line 573  pointer arithmetic out of bounds: array `z' upper bound
+  PASSED       [MLDSA87Verify.pointer-arithmetic-out-of-bounds.2]  line 583  pointer arithmetic out of bounds: array `z' upper bound
+  PASSED       [MLDSA87Verify.array-bounds-violated.3]             line 586  array bounds violated: array `t' upper bound
+  PASSED       [MLDSA87Verify.array-bounds-violated.4]             line 589  array bounds violated: array `w' upper bound
+  PASSED       [MLDSA87Verify.array-bounds-violated.5]             line 589  array bounds violated: array `c' upper bound
+  PASSED       [MLDSA87Verify.array-bounds-violated.6]             line 594  array bounds violated: array `h' upper bound
+  PASSED       [MLDSA87Verify.array-bounds-violated.7]             line 594  array bounds violated: array `w' upper bound
+  PASSED       [MLDSA87Verify.array-bounds-violated.8]             line 603  array bounds violated: array `c2' lower bound
+  PASSED       [MLDSA87Verify.array-bounds-violated.9]             line 603  array bounds violated: array `c2' upper bound
+/work/pqfuzz/src/crypto/mldsa_impl.h, function MulQ
+  PASSED       [MulQ.division-by-zero.1]                           line  61  division by zero
+/work/pqfuzz/src/crypto/mldsa_impl.h, function RejNTTPoly
+  PASSED       [RejNTTPoly.array-bounds-violated.1]                line 200  array bounds violated: array `block' upper bound [(signed long int)(i + 2) < 168]
+  PASSED       [RejNTTPoly.array-bounds-violated.2]                line 200  array bounds violated: array `block' upper bound [(signed long int)(i + 1) < 168]
+  PASSED       [RejNTTPoly.array-bounds-violated.3]                line 200  array bounds violated: array `block' upper bound [(signed long int)i < 168]
+/work/pqfuzz/src/crypto/mldsa_impl.h, function SampleInBall
+  PASSED       [SampleInBall.array-bounds-violated.1]              line 247  array bounds violated: array `signs' upper bound
+/work/pqfuzz/src/crypto/mldsa_impl.h, function UseHint
+  PASSED       [UseHint.division-by-zero.1]                        line 289  division by zero
+  PASSED       [UseHint.division-by-zero.2]                        line 293  division by zero [r0 > 0 => m != 0]
+  PASSED       [UseHint.division-by-zero.3]                        line 293  division by zero [!(r0 > 0) => m != 0]
+/work/pqfuzz/src/crypto/mldsa_impl.h, function Zetas
+  PASSED       [Zetas.array-bounds-violated.1]                     line  89  array bounds violated: array upper bound
+  PASSED       [Zetas.division-by-zero.1]                          line  89  division by zero
+  PASSED       [Zetas.division-by-zero.2]                          line  91  division by zero
+
+** 0 of 22 properties failed, 22 passed
+WARNING: the unwinding bound cut a loop short while unwinding checks were disabled, so paths past the bound were assumed away rather than verified; this result holds only up to that bound
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.8.0 64-bit x86_64 linux

@@ -1,0 +1,5 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing h_slh_ms.cpp
+Parsing /work/pqfuzz/src/crypto/slhdsa_sha2_128s.cpp
+Parsing sha256_stub.cpp
+rc=124 wall 2700s
