@@ -24,15 +24,15 @@ the counts are the `Done N runs` lines of `logs/<harness>/fuzz-*.log`, and `arti
 
 ## key generation and signing for falcon-512 and slh-dsa
 
-15 december 2026, same machine and flags, 3600 seconds and three processes a harness. `falcon_diff` makes a key from a fuzzed seed with both implementations and signs a fuzzed message with a fuzzed nonce and signing seed, with PQClean's `randombytes` fed the same bytes. `slhdsa_diff` does the same against slhdsa-c with and without the 16 random bytes. each requires the same public key, secret key and signature bytes and that both verifiers accept.
+15 to 16 december 2026, same machine and flags, 28800 seconds and three processes a harness, started from the corpora of a 3600-second run that made 20821 and 2613 inputs with no disagreement. `falcon_diff` makes a key from a fuzzed seed with both implementations and signs a fuzzed message with a fuzzed nonce and signing seed, with PQClean's `randombytes` fed the same bytes. `slhdsa_diff` does the same against slhdsa-c with and without the 16 random bytes. each requires the same public key, secret key and signature bytes and that both verifiers accept.
 
 ```
 harness       processes  inputs  disagreements  crashes
-falcon_diff   3          20821   0              0
-slhdsa_diff   3          2613    0              0
+falcon_diff   3          110852  0              0
+slhdsa_diff   3          12674   0              0
 ```
 
-the final corpora run 620 of 635 lines of `falcon512.cpp`, 176 of 184 of `falcon512_fft.cpp`, 145 of 148 of `falcon512_fpr.cpp`, 611 of 614 of `falcon512_ntru.cpp` and 289 of 291 of `slhdsa_sha2_128s.cpp`. libFuzzer wrote three slow-unit files for `slhdsa_diff`, which are inputs that took 10 or 11 seconds and not failures.
+the corpora of the 3600-second run reach 620 of 635 lines of `falcon512.cpp`, 176 of 184 of `falcon512_fft.cpp`, 145 of 148 of `falcon512_fpr.cpp`, 611 of 614 of `falcon512_ntru.cpp` and 289 of 291 of `slhdsa_sha2_128s.cpp`. libFuzzer wrote twelve slow-unit files for `slhdsa_diff`, which are inputs that took 10 to 16 seconds and not failures.
 
 ## coverage of the final corpus
 
@@ -95,10 +95,11 @@ falcon   FprMul drops the sticky bit before rounding         public key differs,
 slh-dsa  FORS secret made with the WOTS address type          signature differs, 9 s
 slh-dsa  the caller's 16 random bytes ignored                 signature differs, 111 s
 falcon   sampler table row 3, top word 708981 to 708982      not found, 10882 inputs, 2700 s
+                                                            signature length differs, 17536 s, second run
 falcon   sampler table row 16, low word 198 to 199           not found, 10789 inputs, 2700 s
 ```
 
-the two table changes alter a draw with probability 2^-24 and 2^-72. a signature makes about 1450 draws, so the first is expected once in about 11600 signatures and a longer run would find it, and the second is not findable by any run. the sampler table is therefore in the same position as the final comparisons: no run tests its words. its 54 words equal the 54 of `dist[]` in PQClean's `sign.c` at 0586a82, compared as integers.
+the two table changes alter a draw with probability 2^-24 and 2^-72. a signature makes about 1450 draws, so the first is expected once in about 11600 signatures and a second run of one process found it near input 22000, and the second is not findable by any run. the sampler table is therefore in the same position as the final comparisons: no run tests its words. its 54 words equal the 54 of `dist[]` in PQClean's `sign.c` at 0586a82, compared as integers.
 
 ## verification time
 
@@ -129,4 +130,4 @@ the 40 falcon cases are the 20 published signatures in the compressed and in the
 
 ## not done
 
-no audit and no review by anyone outside the project. no proof of memory safety or of constant time, and no proof that the two final comparisons named above cover every byte, which is the one property of the verifiers that a proof can show and a test cannot. the signing runs are 3600 seconds where the verify runs are 28800. the falcon sampler table is compared with PQClean's and not with the specification. no big-endian run and no architecture other than x86.
+no audit and no review by anyone outside the project. no proof of memory safety or of constant time, and no proof that the two final comparisons named above cover every byte, which is the one property of the verifiers that a proof can show and a test cannot. the falcon sampler table is compared with PQClean's and not with the specification. no big-endian run and no architecture other than x86.
