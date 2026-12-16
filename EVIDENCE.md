@@ -98,7 +98,7 @@ falcon   sampler table row 3, top word 708981 to 708982      not found, 10882 in
 falcon   sampler table row 16, low word 198 to 199           not found, 10789 inputs, 2700 s
 ```
 
-the two table changes alter a draw with probability 2^-24 and 2^-72. a signature makes about 1450 draws, so the first is expected once in about 11600 signatures and a longer run would find it, and the second is not findable by any run. the sampler table is therefore in the same position as the final comparisons: its 54 words are checked by reading them against the falcon specification and not by a test.
+the two table changes alter a draw with probability 2^-24 and 2^-72. a signature makes about 1450 draws, so the first is expected once in about 11600 signatures and a longer run would find it, and the second is not findable by any run. the sampler table is therefore in the same position as the final comparisons: no run tests its words. its 54 words equal the 54 of `dist[]` in PQClean's `sign.c` at 0586a82, compared as integers.
 
 ## verification time
 
@@ -129,4 +129,4 @@ the 40 falcon cases are the 20 published signatures in the compressed and in the
 
 ## not done
 
-no audit and no review by anyone outside the project. no proof of memory safety or of constant time, and no proof that the two final comparisons named above cover every byte, which is the one property of the verifiers that a proof can show and a test cannot. the signing runs are 3600 seconds where the verify runs are 28800. the falcon sampler table has not been compared with the specification by a second reader. no big-endian run and no architecture other than x86.
+no audit and no review by anyone outside the project. no proof of memory safety or of constant time, and no proof that the two final comparisons named above cover every byte, which is the one property of the verifiers that a proof can show and a test cannot. the signing runs are 3600 seconds where the verify runs are 28800. the falcon sampler table is compared with PQClean's and not with the specification. no big-endian run and no architecture other than x86.
