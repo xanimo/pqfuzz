@@ -1,0 +1,44 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing h_loops.cpp
+Parsing shake_stub.cpp
+Converting
+Generating GOTO Program
+GOTO program creation time: 1.834s
+GOTO program processing time: 0.045s
+Field-sensitive SSA splits 3 struct object(s)
+Starting Bounded Model Checking
+WARNING: constant propagation gave up on a `with` chain past 1024 symbolic updates; a loop bounded by a value held in the same object may not be unwound to completion
+Symex completed in: 15.453s (94518 assignments)
+Caching time: 0.336s (removed 0 assertions)
+Slicing time: 1.744s (removed 61029 assignments)
+Generated 40336 VCC(s), 10077 remaining after simplification (33489 assignments)
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 5.628s
+Solving with solver Bitwuzllob 'bitwuzla %f'
+Runtime decision procedure: 7.321s
+BMC program time: 30.647s
+
+** Results:
+$P/src/crypto/mldsa_impl.h, function RejNTTPoly
+  PASSED       [RejNTTPoly.array-bounds-violated.1]  line 200  array bounds violated: array `block' upper bound [(signed long int)(i + 2) < 168]
+  PASSED       [RejNTTPoly.array-bounds-violated.2]  line 200  array bounds violated: array `block' upper bound [(signed long int)(i + 1) < 168]
+  PASSED       [RejNTTPoly.array-bounds-violated.3]  line 200  array bounds violated: array `block' upper bound [(signed long int)i < 168]
+  PASSED       [RejNTTPoly.assertion.1]              line 201  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [RejNTTPoly.array-bounds-violated.4]  line 201  dereference failure: array bounds violated
+shake_stub.cpp, function Absorb
+  PASSED       [Absorb.assertion.1]                  line  13  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Absorb.array-bounds-violated.1]      line  13  dereference failure: array bounds violated
+  PASSED       [Absorb.assertion.2]                  line  14  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Absorb.array-bounds-violated.2]      line  14  dereference failure: array bounds violated
+shake_stub.cpp, function CShake
+  PASSED       [CShake.object-out-of-bounds.1]       line   9  dereference failure: Access to object out of bounds
+  PASSED       [CShake.assertion.1]                  line   9  dereference failure: Incorrect alignment when accessing data object
+shake_stub.cpp, function Squeeze
+  PASSED       [Squeeze.assertion.1]                 line  20  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Squeeze.array-bounds-violated.1]     line  20  dereference failure: array bounds violated
+
+** 0 of 13 properties failed, 13 passed
+WARNING: the unwinding bound cut a loop short while unwinding checks were disabled, so paths past the bound were assumed away rather than verified; this result holds only up to that bound
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.9.0 64-bit x86_64 linux

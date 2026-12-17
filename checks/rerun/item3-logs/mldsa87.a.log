@@ -1,0 +1,32 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing h_mldsa_ms.cpp
+Parsing $P/src/crypto/mldsa87.cpp
+Parsing shake_stub.cpp
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.654s
+GOTO program processing time: 0.013s
+Field-sensitive SSA splits 3 struct object(s)
+Starting Bounded Model Checking
+WARNING: constant propagation gave up on a `with` chain past 1024 symbolic updates; a loop bounded by a value held in the same object may not be unwound to completion
+Symex completed in: 262.182s (1294224 assignments)
+Caching time: 0.140s (removed 0 assertions)
+Slicing time: 7.532s (removed 1160851 assignments)
+Generated 65 VCC(s), 65 remaining after simplification (133373 assignments)
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 14.302s
+Solving with solver Bitwuzllob 'bitwuzla %f'
+Runtime decision procedure: 5.834s
+BMC program time: 290.705s
+
+** Results:
+$P/src/crypto/mldsa_impl.h, function HintBitUnpack
+  PASSED       [HintBitUnpack.assertion.1]  line 259  unwinding assertion loop 90
+  PASSED       [HintBitUnpack.assertion.2]  line 265  unwinding assertion loop 92
+$P/src/crypto/mldsa_impl.h, function RejNTTPoly
+  PASSED       [RejNTTPoly.assertion.1]     line 197  unwinding assertion loop 107
+
+** 0 of 3 properties failed, 3 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.9.0 64-bit x86_64 linux

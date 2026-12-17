@@ -1,0 +1,39 @@
+binary             goal   outcome    paths  pending  note
+count tslh_gcc_orig Finalize calls = 2040
+t44_gcc_orig       1      REACHED    1      1        
+t44_gcc_orig       2      REACHED    1      1        
+t44_gcc_orig       3      UNREACHABLE 1      0        
+t87_gcc_orig       1      REACHED    1      1        
+t87_gcc_orig       2      REACHED    1      1        
+t87_gcc_orig       3      UNREACHABLE 1      0        
+tslh_gcc_orig      1      REACHED    1      1        
+tslh_gcc_orig      2      REACHED    1      1        
+tslh_gcc_orig      3      UNREACHABLE 1      0        
+t44_gcc_mut        1      REACHED    1      1        
+t44_gcc_mut        2      REACHED    1      1        
+t44_gcc_mut        3      REACHED    1      1        
+t87_gcc_mut        1      REACHED    1      1        
+t87_gcc_mut        2      REACHED    1      1        
+t87_gcc_mut        3      REACHED    1      1        
+tslh_gcc_mut       1      REACHED    1      1        
+tslh_gcc_mut       2      REACHED    1      1        
+tslh_gcc_mut       3      REACHED    1      1        
+count tslh_clang_orig Finalize calls = 2040
+t44_clang_orig     1      REACHED    1      1        
+t44_clang_orig     2      REACHED    1      1        
+t44_clang_orig     3      UNREACHABLE 1      0        
+t87_clang_orig     1      REACHED    1      1        
+t87_clang_orig     2      REACHED    1      1        
+t87_clang_orig     3      UNREACHABLE 1      0        
+tslh_clang_orig    1      REACHED    1      1        
+tslh_clang_orig    2      REACHED    1      1        
+tslh_clang_orig    3      UNREACHABLE 1      0        
+t44_clang_mut      1      REACHED    1      1        
+t44_clang_mut      2      REACHED    1      1        
+t44_clang_mut      3      REACHED    1      1        
+t87_clang_mut      1      REACHED    1      1        
+t87_clang_mut      2      REACHED    1      1        
+t87_clang_mut      3      REACHED    1      1        
+tslh_clang_mut     1      REACHED    1      1        
+tslh_clang_mut     2      REACHED    1      1        
+tslh_clang_mut     3      REACHED    1      1        

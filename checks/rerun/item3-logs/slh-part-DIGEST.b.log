@@ -1,0 +1,55 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing h_slh_parts.cpp
+Parsing sha256_stub.cpp
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.670s
+GOTO program processing time: 0.018s
+Field-sensitive SSA splits 5 struct object(s)
+Starting Bounded Model Checking
+Symex completed in: 0.016s (319 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.001s (removed 251 assignments)
+Generated 270 VCC(s), 36 remaining after simplification (68 assignments)
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.002s
+Solving with solver Bitwuzllob 'bitwuzla %f'
+Runtime decision procedure: 0.014s
+BMC program time: 0.033s
+
+** Results:
+./slhcopy/slhdsa_sha2_128s.cpp, function MessageDigest
+  PASSED       [MessageDigest.object-out-of-bounds.1]   line 276  dereference failure: Access to object out of bounds
+  PASSED       [MessageDigest.assertion.1]              line 276  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [MessageDigest.object-out-of-bounds.2]   line 278  dereference failure: Access to object out of bounds
+  PASSED       [MessageDigest.assertion.2]              line 278  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [MessageDigest.array-bounds-violated.1]  line 278  dereference failure: array bounds violated
+  PASSED       [MessageDigest.object-out-of-bounds.3]   line 279  dereference failure: Access to object out of bounds
+  PASSED       [MessageDigest.assertion.3]              line 279  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [MessageDigest.object-out-of-bounds.4]   line 280  dereference failure: Access to object out of bounds
+  PASSED       [MessageDigest.assertion.4]              line 280  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [MessageDigest.array-bounds-violated.2]  line 280  dereference failure: array bounds violated
+h_slh_parts.cpp, function main
+  PASSED       [main.assertion.1]                       line  27  leaf index below 2^9
+sha256_stub.cpp, function CSHA256
+  PASSED       [CSHA256.object-out-of-bounds.1]         line   9  dereference failure: Access to object out of bounds
+  PASSED       [CSHA256.assertion.1]                    line   9  dereference failure: Incorrect alignment when accessing data object
+sha256_stub.cpp, function Finalize
+  PASSED       [Finalize.assertion.1]                   line  21  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Finalize.array-bounds-violated.1]       line  21  dereference failure: array bounds violated
+sha256_stub.cpp, function Write
+  PASSED       [Write.assertion.1]                      line  13  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Write.null-pointer-dereference.1]       line  13  dereference failure: NULL pointer
+  PASSED       [Write.array-bounds-violated.1]          line  13  dereference failure: array bounds violated
+  PASSED       [Write.heap-array-bounds-violated.1]     line  13  dereference failure: array bounds violated: heap object
+  PASSED       [Write.invalidated-dynamic-object.1]     line  13  dereference failure: invalidated dynamic object
+  PASSED       [Write.assertion.2]                      line  14  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Write.null-pointer-dereference.2]       line  14  dereference failure: NULL pointer
+  PASSED       [Write.array-bounds-violated.2]          line  14  dereference failure: array bounds violated
+  PASSED       [Write.heap-array-bounds-violated.2]     line  14  dereference failure: array bounds violated: heap object
+  PASSED       [Write.invalidated-dynamic-object.2]     line  14  dereference failure: invalidated dynamic object
+
+** 0 of 25 properties failed, 25 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.9.0 64-bit x86_64 linux

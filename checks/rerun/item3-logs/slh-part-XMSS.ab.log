@@ -1,0 +1,98 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing h_slh_parts.cpp
+Parsing sha256_stub.cpp
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.872s
+GOTO program processing time: 0.021s
+Field-sensitive SSA splits 5 struct object(s)
+Starting Bounded Model Checking
+Symex completed in: 16.994s (75278 assignments)
+Caching time: 0.084s (removed 545 assertions)
+Slicing time: 0.318s (removed 69931 assignments)
+Generated 196934 VCC(s), 3282 remaining after simplification (4802 assignments)
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.305s
+Solving with solver Bitwuzllob 'bitwuzla %f'
+Runtime decision procedure: 0.532s
+BMC program time: 18.262s
+
+** Results:
+./slhcopy/slhdsa_sha2_128s.cpp, function Adrs
+  PASSED       [Adrs.object-out-of-bounds.1]                 line  26  dereference failure: Access to object out of bounds
+  PASSED       [Adrs.assertion.1]                            line  26  dereference failure: Incorrect alignment when accessing data object
+./slhcopy/slhdsa_sha2_128s.cpp, function Climb
+  PASSED       [Climb.object-out-of-bounds.1]                line  79  dereference failure: Access to object out of bounds
+  PASSED       [Climb.assertion.1]                           line  79  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Climb.object-out-of-bounds.2]                line  80  dereference failure: Access to object out of bounds
+  PASSED       [Climb.assertion.2]                           line  80  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Climb.object-out-of-bounds.3]                line  81  dereference failure: Access to object out of bounds
+  PASSED       [Climb.assertion.3]                           line  81  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Climb.object-out-of-bounds.4]                line  83  dereference failure: Access to object out of bounds
+  PASSED       [Climb.assertion.4]                           line  83  dereference failure: Incorrect alignment when accessing data object
+./slhcopy/slhdsa_sha2_128s.cpp, function Put32
+  PASSED       [Put32.object-out-of-bounds.1]                line  31  dereference failure: Access to object out of bounds
+  PASSED       [Put32.assertion.1]                           line  31  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Put32.object-out-of-bounds.2]                line  31  dereference failure: Access to object out of bounds
+  PASSED       [Put32.assertion.2]                           line  31  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Put32.object-out-of-bounds.3]                line  31  dereference failure: Access to object out of bounds
+  PASSED       [Put32.assertion.3]                           line  31  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Put32.object-out-of-bounds.4]                line  31  dereference failure: Access to object out of bounds
+  PASSED       [Put32.assertion.4]                           line  31  dereference failure: Incorrect alignment when accessing data object
+./slhcopy/slhdsa_sha2_128s.cpp, function SetLayer
+  PASSED       [SetLayer.object-out-of-bounds.1]             line  33  dereference failure: Access to object out of bounds
+  PASSED       [SetLayer.assertion.1]                        line  33  dereference failure: Incorrect alignment when accessing data object
+./slhcopy/slhdsa_sha2_128s.cpp, function SetTree
+  PASSED       [SetTree.object-out-of-bounds.1]              line  37  dereference failure: Access to object out of bounds
+  PASSED       [SetTree.assertion.1]                         line  37  dereference failure: Incorrect alignment when accessing data object
+./slhcopy/slhdsa_sha2_128s.cpp, function SetTypeAndClear
+  PASSED       [SetTypeAndClear.object-out-of-bounds.1]      line  41  dereference failure: Access to object out of bounds
+  PASSED       [SetTypeAndClear.assertion.1]                 line  41  dereference failure: Incorrect alignment when accessing data object
+./slhcopy/slhdsa_sha2_128s.cpp, function WotsDigits
+  PASSED       [WotsDigits.assertion.1]                      line 119  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [WotsDigits.array-bounds-violated.1]          line 119  dereference failure: array bounds violated
+  PASSED       [WotsDigits.assertion.2]                      line 120  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [WotsDigits.array-bounds-violated.2]          line 120  dereference failure: array bounds violated
+  PASSED       [WotsDigits.assertion.3]                      line 123  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [WotsDigits.array-bounds-violated.3]          line 123  dereference failure: array bounds violated
+  PASSED       [WotsDigits.assertion.4]                      line 124  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [WotsDigits.array-bounds-violated.4]          line 124  dereference failure: array bounds violated
+  PASSED       [WotsDigits.assertion.5]                      line 125  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [WotsDigits.array-bounds-violated.5]          line 125  dereference failure: array bounds violated
+./slhcopy/slhdsa_sha2_128s.cpp, function XmssPkFromSig
+  PASSED       [XmssPkFromSig.assertion.1]                   line 140  unwinding assertion loop 65
+  PASSED       [XmssPkFromSig.array-bounds-violated.1]       line 140  array bounds violated: array `digits' upper bound
+$P/src/crypto/sha256.h, function CSHA256
+  PASSED       [CSHA256.object-out-of-bounds.1]              line  13  dereference failure: Access to object out of bounds
+  PASSED       [CSHA256.assertion.1]                         line  13  dereference failure: Incorrect alignment when accessing data object
+h_slh_parts.cpp, function main
+  PASSED       [main.division-by-zero.1]                     line  44  division by zero
+sha256_stub.cpp, function CSHA256
+  PASSED       [CSHA256.object-out-of-bounds.2]              line   9  dereference failure: Access to object out of bounds
+  PASSED       [CSHA256.assertion.2]                         line   9  dereference failure: Incorrect alignment when accessing data object
+sha256_stub.cpp, function Finalize
+  PASSED       [Finalize.assertion.1]                        line  21  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Finalize.array-bounds-violated.1]            line  21  dereference failure: array bounds violated
+sha256_stub.cpp, function Write
+  PASSED       [Write.object-out-of-bounds.1]                line  13  dereference failure: Access to object out of bounds
+  PASSED       [Write.assertion.1]                           line  13  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Write.array-bounds-violated.1]               line  13  dereference failure: array bounds violated
+  PASSED       [Write.assertion.2]                           line  14  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Write.array-bounds-violated.2]               line  14  dereference failure: array bounds violated
+/esbmc-vfs/libc/library/string.c, function __memcpy_impl
+  PASSED       [__memcpy_impl.assertion.1]                   line 378  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [__memcpy_impl.null-pointer-dereference.1]    line 378  dereference failure: NULL pointer
+  PASSED       [__memcpy_impl.array-bounds-violated.1]       line 378  dereference failure: array bounds violated
+  PASSED       [__memcpy_impl.heap-array-bounds-violated.1]  line 378  dereference failure: array bounds violated: heap object
+  PASSED       [__memcpy_impl.invalidated-dynamic-object.1]  line 378  dereference failure: invalidated dynamic object
+/esbmc-vfs/libc/library/string.c, function memcpy
+  PASSED       [memcpy.null-pointer-dereference.1]           line 389  dereference failure: NULL pointer on DST
+  PASSED       [memcpy.null-pointer-dereference.2]           line 389  dereference failure: NULL pointer on SRC
+  PASSED       [memcpy.invalidated-dynamic-object.1]         line 389  dereference failure: invalidated dynamic object
+/esbmc-vfs/libc/library/string.c, function memset
+  PASSED       [memset.null-pointer-dereference.1]           line 406  dereference failure: NULL pointer
+
+** 0 of 57 properties failed, 57 passed
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.9.0 64-bit x86_64 linux

@@ -1,0 +1,101 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing h_mldsa_ms.cpp
+Parsing $P/src/crypto/mldsa87.cpp
+Parsing shake_stub.cpp
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.642s
+GOTO program processing time: 0.013s
+Field-sensitive SSA splits 3 struct object(s)
+Starting Bounded Model Checking
+WARNING: constant propagation gave up on a `with` chain past 1024 symbolic updates; a loop bounded by a value held in the same object may not be unwound to completion
+Symex completed in: 300.731s (1349780 assignments)
+Caching time: 57.558s (removed 7920 assertions)
+Slicing time: 8.982s (removed 1101024 assignments)
+Generated 493267 VCC(s), 84529 remaining after simplification (240836 assignments)
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 21.534s
+Solving with solver Bitwuzllob 'bitwuzla %f'
+Runtime decision procedure: 68.049s
+BMC program time: 457.675s
+
+** Results:
+$P/src/crypto/mldsa_impl.h, function Bits
+  PASSED       [Bits.assertion.1]                            line 156  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Bits.null-pointer-dereference.1]             line 156  dereference failure: NULL pointer
+  PASSED       [Bits.invalidated-dynamic-object.1]           line 156  dereference failure: invalidated dynamic object
+$P/src/crypto/mldsa_impl.h, function Decompose
+  PASSED       [Decompose.assertion.1]                       line 281  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Decompose.assertion.2]                       line 282  dereference failure: Incorrect alignment when accessing data object
+$P/src/crypto/mldsa_impl.h, function HintBitUnpack
+  PASSED       [HintBitUnpack.assertion.1]                   line 257  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [HintBitUnpack.null-pointer-dereference.1]    line 257  dereference failure: NULL pointer
+  PASSED       [HintBitUnpack.invalidated-dynamic-object.1]  line 257  dereference failure: invalidated dynamic object
+  PASSED       [HintBitUnpack.assertion.2]                   line 259  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [HintBitUnpack.null-pointer-dereference.2]    line 259  dereference failure: NULL pointer
+  PASSED       [HintBitUnpack.invalidated-dynamic-object.2]  line 259  dereference failure: invalidated dynamic object
+  PASSED       [HintBitUnpack.assertion.3]                   line 260  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [HintBitUnpack.null-pointer-dereference.3]    line 260  dereference failure: NULL pointer
+  PASSED       [HintBitUnpack.invalidated-dynamic-object.3]  line 260  dereference failure: invalidated dynamic object
+  PASSED       [HintBitUnpack.assertion.4]                   line 261  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [HintBitUnpack.null-pointer-dereference.4]    line 261  dereference failure: NULL pointer
+  PASSED       [HintBitUnpack.invalidated-dynamic-object.4]  line 261  dereference failure: invalidated dynamic object
+  PASSED       [HintBitUnpack.assertion.5]                   line 266  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [HintBitUnpack.null-pointer-dereference.5]    line 266  dereference failure: NULL pointer
+  PASSED       [HintBitUnpack.invalidated-dynamic-object.5]  line 266  dereference failure: invalidated dynamic object
+$P/src/crypto/mldsa_impl.h, function InvNTT
+  PASSED       [InvNTT.assertion.1]                          line 131  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [InvNTT.assertion.2]                          line 133  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [InvNTT.assertion.3]                          line 134  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [InvNTT.assertion.4]                          line 135  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [InvNTT.assertion.5]                          line 140  dereference failure: Incorrect alignment when accessing data object
+$P/src/crypto/mldsa_impl.h, function MLDSA87Verify
+  PASSED       [MLDSA87Verify.assertion.1]                   line 603  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [MLDSA87Verify.null-pointer-dereference.1]    line 603  dereference failure: NULL pointer
+  PASSED       [MLDSA87Verify.invalidated-dynamic-object.1]  line 603  dereference failure: invalidated dynamic object
+$P/src/crypto/mldsa_impl.h, function MulAdd
+  PASSED       [MulAdd.assertion.1]                          line 147  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [MulAdd.assertion.2]                          line 147  dereference failure: Incorrect alignment when accessing data object
+$P/src/crypto/mldsa_impl.h, function MulQ
+  PASSED       [MulQ.division-by-zero.1]                     line  61  division by zero
+$P/src/crypto/mldsa_impl.h, function NTT
+  PASSED       [NTT.assertion.1]                             line 109  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [NTT.assertion.2]                             line 111  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [NTT.assertion.3]                             line 112  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [NTT.assertion.4]                             line 113  dereference failure: Incorrect alignment when accessing data object
+$P/src/crypto/mldsa_impl.h, function Pack
+  PASSED       [Pack.assertion.1]                            line 166  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Pack.assertion.2]                            line 168  dereference failure: Incorrect alignment when accessing data object
+$P/src/crypto/mldsa_impl.h, function RejNTTPoly
+  PASSED       [RejNTTPoly.assertion.1]                      line 201  dereference failure: Incorrect alignment when accessing data object
+$P/src/crypto/mldsa_impl.h, function SampleInBall
+  PASSED       [SampleInBall.assertion.1]                    line 246  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [SampleInBall.assertion.2]                    line 247  dereference failure: Incorrect alignment when accessing data object
+$P/src/crypto/mldsa_impl.h, function UseHint
+  PASSED       [UseHint.division-by-zero.1]                  line 289  division by zero
+  PASSED       [UseHint.division-by-zero.2]                  line 293  division by zero [r0 > 0 => m != 0]
+  PASSED       [UseHint.division-by-zero.3]                  line 293  division by zero [!(r0 > 0) => m != 0]
+$P/src/crypto/mldsa_impl.h, function Zetas
+  PASSED       [Zetas.assertion.1]                           line  89  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Zetas.division-by-zero.1]                    line  89  division by zero
+  PASSED       [Zetas.division-by-zero.2]                    line  91  division by zero
+  PASSED       [Zetas.assertion.2]                           line  92  dereference failure: Incorrect alignment when accessing data object
+shake_stub.cpp, function Absorb
+  PASSED       [Absorb.assertion.1]                          line  13  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Absorb.null-pointer-dereference.1]           line  13  dereference failure: NULL pointer
+  PASSED       [Absorb.invalidated-dynamic-object.1]         line  13  dereference failure: invalidated dynamic object
+  PASSED       [Absorb.assertion.2]                          line  14  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [Absorb.null-pointer-dereference.2]           line  14  dereference failure: NULL pointer
+  PASSED       [Absorb.invalidated-dynamic-object.2]         line  14  dereference failure: invalidated dynamic object
+shake_stub.cpp, function CShake
+  PASSED       [CShake.assertion.1]                          line   9  dereference failure: Incorrect alignment when accessing data object
+shake_stub.cpp, function Squeeze
+  PASSED       [Squeeze.assertion.1]                         line  20  dereference failure: Incorrect alignment when accessing data object
+/esbmc-vfs/libc/library/string.c, function memset
+  PASSED       [memset.null-pointer-dereference.1]           line 406  dereference failure: NULL pointer
+
+** 0 of 56 properties failed, 56 passed
+WARNING: the unwinding bound cut a loop short while unwinding checks were disabled, so paths past the bound were assumed away rather than verified; this result holds only up to that bound
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.9.0 64-bit x86_64 linux
