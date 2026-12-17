@@ -1,0 +1,11 @@
+--- a/src/crypto/falcon512.cpp
++++ b/src/crypto/falcon512.cpp
+@@ -119,7 +119,7 @@
+         if (bits - pos < n) return false;
+         out = 0;
+         for (unsigned int i = 0; i < n; i++, pos++)
+-            out = (out << 1) | ((buf[pos / 8] >> (7 - pos % 8)) & 1);
++            out = (out << 1) | ((buf[pos / 8 + 1] >> (7 - pos % 8)) & 1);
+         return true;
+     }
+     /** Bytes touched so far, or 0 if the last one has a set bit left unread. */

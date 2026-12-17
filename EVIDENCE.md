@@ -55,7 +55,7 @@ the branches not taken in the ml-dsa sign path are the signer's retry when the h
 
 ## planted bugs
 
-each change was made to a copy of the source and the harness named reported a disagreement, except the last. the unchanged source reports none in the run above.
+each change was made to a copy of the source and the harness named reported a disagreement, except the read past the end which AddressSanitizer reports and the last which is not found. the unchanged source reports none in the run above.
 
 ```
 verifier  change                                      found by                         time
@@ -66,11 +66,17 @@ ml-dsa    z bound > for >=                            wycheproof tcId 125, 126 (
 falcon    -0 accepted                                 falcon_verify                    under 120 s
 falcon    nonzero trailing bits accepted              falcon_verify                    under 120 s
 falcon    nonzero padding accepted                    falcon_verify                    under 120 s
+falcon    bit reader reads the byte after the one     falcon_verify                    final corpus, 96 of 268
+          it should
+falcon    Finish reads buf[pos / 8] with pos % 8 == 0 falcon_verify, heap-buffer-      final corpus, 9 of 268
+                                                      overflow at falcon512.cpp:128
 slh-dsa   context left out of the message             slhdsa_verify                    20 s
 slh-dsa   leaf index masked to 8 bits                 slhdsa_verify                    11 s
 slh-dsa   signature longer than 7856 accepted         slhdsa_verify                    273 s
 slh-dsa   last byte of the root not compared          not found                        1940021 inputs, 1500 s
 ```
+
+the two bit reader changes are `checks/planted/falcon-read.patch` and `checks/planted/falcon-finish.patch`, and each corpus file was run alone through `build/falcon_verify`.
 
 the last change is not found because the root is hashed into the slh-dsa message digest, so changing the key's last byte changes every index and the signature fails in both. an input that separates the two verifiers is a signature whose computed root matches the key in 15 bytes of 16, which is a forgery against 120 bits, so no test finds this change and only reading the comparison does. the 12 accepted corpus inputs with that key byte flipped are rejected by both.
 

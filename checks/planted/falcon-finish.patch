@@ -1,0 +1,11 @@
+--- a/src/crypto/falcon512.cpp
++++ b/src/crypto/falcon512.cpp
+@@ -125,7 +125,7 @@
+     /** Bytes touched so far, or 0 if the last one has a set bit left unread. */
+     size_t Finish() const
+     {
+-        if (pos % 8 && (buf[pos / 8] & (0xff >> (pos % 8)))) return 0;
++        if (buf[pos / 8] & (0xff >> (pos % 8))) return 0;
+         return (pos + 7) / 8;
+     }
+ };

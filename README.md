@@ -36,6 +36,7 @@ each was applied to a copy of the source and found by the harness named, and non
 - ml-dsa hint padding not required to be zero: mldsa44_diff and mldsa44_verify, under 180 s
 - ml-dsa z bound off by one (`>` for `>=`): not reachable by mutation since it needs a valid signature at the bound. wycheproof tcId 125 and 126 (ml-dsa-44) and 151 and 152 (ml-dsa-87) fail with it.
 - falcon -0 accepted, nonzero trailing bits accepted, nonzero padding accepted: falcon_verify, under 120 s each
+- falcon bit reader one byte ahead, and `Finish` reading the byte after a body that ends on a byte boundary: falcon_verify on the final corpus with no fuzzing, the first as a disagreement on 96 of 268 inputs and the second as an AddressSanitizer heap-buffer-overflow on 9
 
 ## wycheproof
 
