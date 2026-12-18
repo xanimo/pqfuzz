@@ -20,15 +20,17 @@ static int One(const uint8_t* data, size_t size)
     if (p + ctxlen + mlen > size) return -1;
     size_t siglen = size - p - ctxlen - mlen;
     size_t pklen = (flags & 1) ? PK - 1 : PK;
-    // exact-size copies, so that a read past any part is a heap overflow
-    uint8_t* pkc = (uint8_t*)malloc(pklen); memcpy(pkc, pk, pklen);
-    uint8_t* ctxc = (uint8_t*)malloc(ctxlen ? ctxlen : 1); memcpy(ctxc, data + p, ctxlen); p += ctxlen;
-    uint8_t* msgc = (uint8_t*)malloc(mlen ? mlen : 1); memcpy(msgc, data + p, mlen); p += mlen;
-    uint8_t* sigc = (uint8_t*)malloc(siglen ? siglen : 1); memcpy(sigc, data + p, siglen);
-    const bool ok = ShrincsVerify(pkc, pklen, msgc, mlen, ctxc, ctxlen, sigc, siglen);
+    // exact-size copies, so that a read past any part is a heap overflow. An empty part is the end
+    // of a one-byte block, since AddressSanitizer lets the first byte of malloc(0) be read.
+    uint8_t* pkb = (uint8_t*)malloc(pklen); memcpy(pkb, pk, pklen);
+    uint8_t* ctxb = (uint8_t*)malloc(ctxlen ? ctxlen : 1); memcpy(ctxb, data + p, ctxlen); p += ctxlen;
+    uint8_t* msgb = (uint8_t*)malloc(mlen ? mlen : 1); memcpy(msgb, data + p, mlen); p += mlen;
+    uint8_t* sigb = (uint8_t*)malloc(siglen ? siglen : 1); memcpy(sigb, data + p, siglen);
+    const uint8_t *ctxc = ctxlen ? ctxb : ctxb + 1, *msgc = mlen ? msgb : msgb + 1, *sigc = siglen ? sigb : sigb + 1;
+    const bool ok = ShrincsVerify(pkb, pklen, msgc, mlen, ctxc, ctxlen, sigc, siglen);
     // an accepted signature has the length its first byte fixes
-    if (ok && (pklen != PK || siglen != ShrincsSignatureSize(sigc[0]))) abort();
-    free(pkc); free(ctxc); free(msgc); free(sigc);
+    if (ok && (pklen != PK || siglen == 0 || siglen != ShrincsSignatureSize(sigc[0]))) abort();
+    free(pkb); free(ctxb); free(msgb); free(sigb);
     return ok;
 }
 #ifdef REPLAY

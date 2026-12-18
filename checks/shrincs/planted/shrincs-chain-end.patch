@@ -1,0 +1,13 @@
+diff --git a/src/crypto/shrincs.cpp b/src/crypto/shrincs.cpp
+index 5317b2727..8ae7b4b3e 100644
+--- a/src/crypto/shrincs.cpp
++++ b/src/crypto/shrincs.cpp
+@@ -339,7 +339,7 @@ bool VerifyStateful(const unsigned char* pkSeed, const unsigned char* slRoot, co
+     for (unsigned int i = 0; i < C_CHAINS; i++) {
+         unsigned char* end = ends + N * i;
+         memcpy(end, wots + 2 + N * i, N);
+-        for (unsigned int j = steps[i]; j < CHAIN_END; j++) hash(end, Address(height, index, SF_WOTS_HASH, 0, i, j), end, N);
++        for (unsigned int j = steps[i]; j + 1 < CHAIN_END; j++) hash(end, Address(height, index, SF_WOTS_HASH, 0, i, j), end, N);
+     }
+     hash(node, Address(height, index, SF_WOTS_PK), ends, sizeof(ends));
+ 

@@ -1,0 +1,13 @@
+diff --git a/src/crypto/shrincs.cpp b/src/crypto/shrincs.cpp
+index 5317b2727..6d5177e69 100644
+--- a/src/crypto/shrincs.cpp
++++ b/src/crypto/shrincs.cpp
+@@ -366,7 +366,7 @@ bool ShrincsVerify(const unsigned char* pk, size_t pklen,
+     if (pklen != SHRINCS_PUBLICKEY_BYTES || ctxlen > SHRINCS_CONTEXT_BYTES_MAX || siglen == 0) return false;
+     if (siglen != ShrincsSignatureSize(sig[0])) return false;
+     const unsigned char *pkSeed = pk, *slRoot = pk + N, *sfRoot = pk + 2 * N;
+-    if (sig[0] == TREE_HEIGHT) return VerifyStateless(pkSeed, slRoot, sfRoot, msg, msglen, ctx, ctxlen, sig + 1);
++    if (sig[0] >= TREE_HEIGHT - 1) return VerifyStateless(pkSeed, slRoot, sfRoot, msg, msglen, ctx, ctxlen, sig + 1);
+     return VerifyStateful(pkSeed, slRoot, sfRoot, msg, msglen, ctx, ctxlen, sig);
+ }
+ 

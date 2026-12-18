@@ -159,7 +159,24 @@ shrincs_verify   4          706667386   0        1202  275                0
 
 two stateless signatures made with the reference, one with an empty context and one with a 255-byte context and an empty message, were added after the run and both verifiers accept them. the 1204 inputs reach every line of `ShrincsVerify`, `VerifyStateful`, `VerifyStateless` and the functions under them, and every branch but `ctxlen > 255`, which the one-byte length in the harness input cannot reach.
 
-`ShrincsKeyGen` and `ShrincsSignStateless` are not run here, no change was planted in the verifier, and the comparison is over the inputs kept and not over the 706667386.
+the comparison is over the inputs kept and not over the 706667386.
+
+`checks/shrincs/` has the work that is not the run, and its `README.md` says how each number is made. 10580 cases generated with the reference, which have a valid stateful signature at every depth from 1 to 255, the index at its highest value at each, every first byte at the right and the wrong length, lengths one byte and one node under and over, and cases only the holder of a secret can make, give the same verdict in `ShrincsVerify` as in the reference, plain and under the sanitizers, repeated here. `ShrincsKeyGen` and `ShrincsSignStateless` give the reference's bytes for 1400 keys and 1403 signatures there and for 20 and 23 here.
+
+1335 of those cases were added to `corpus/shrincs`, which is 2537 inputs, 1054 accepted, and the two verifiers agree on all of them.
+
+22 one-line changes were made to copies of `shrincs.cpp` and replayed through that corpus against the reference's verdicts. `checks/shrincs/planted_corpus.txt` is the result and `planted_rerun.log` the same changes through the 10580 cases.
+
+```
+found by a verdict that differs       16
+found by a verdict and AddressSanitizer  2   index-cap, indicator-dispatch
+found by AddressSanitizer alone        1   empty
+not found, the same function           3   tw-checksum-top, ancestor-shift, index-range-32
+```
+
+four of the sixteen, `index-range`, `grind-sum`, `root-byte` and `sl-root-byte`, are found only by the cases made with a secret, and none of the inputs the run made finds them. `empty` was not found until the harness was changed: it gave an empty signature a one-byte block, so the read of its first byte was inside it. an empty part is now the end of a block. the 28800 seconds ran with the earlier harness, and the unchanged source refuses an empty signature at line 366 before it reads one.
+
+not done: a second run of 28800 seconds with the changed harness, stateful signing which `shrincs.cpp` does not have, and a machine check of the parser, which is read in `checks/shrincs/README.md`.
 
 ## not done
 

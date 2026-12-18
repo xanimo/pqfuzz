@@ -1,0 +1,13 @@
+diff --git a/src/crypto/shrincs.cpp b/src/crypto/shrincs.cpp
+index 5317b2727..cbaaba818 100644
+--- a/src/crypto/shrincs.cpp
++++ b/src/crypto/shrincs.cpp
+@@ -30,7 +30,7 @@ const size_t XMSS_SIG = N * (TW_CHAINS + XMSS_HEIGHT);
+ 
+ // Stateful part.
+ const unsigned int TREE_HEIGHT = 255;
+-const unsigned int INDEX_BITS = 32; // a leaf index is at most this wide
++const unsigned int INDEX_BITS = 64; // a leaf index is at most this wide
+ const unsigned int C_CHAINS = 32;
+ const unsigned int C_SUM = 240;
+ const size_t C_SIG = 2 + N * C_CHAINS;

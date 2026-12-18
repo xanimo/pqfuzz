@@ -1,0 +1,13 @@
+diff --git a/src/crypto/shrincs.cpp b/src/crypto/shrincs.cpp
+index 5317b2727..100ad4b96 100644
+--- a/src/crypto/shrincs.cpp
++++ b/src/crypto/shrincs.cpp
+@@ -345,7 +345,7 @@ bool VerifyStateful(const unsigned char* pkSeed, const unsigned char* slRoot, co
+ 
+     for (unsigned int level = 0; level < depth; level++) {
+         const uint64_t ancestor = level < 64 ? index >> level : 0;
+-        Climb(hash, node, Address(height + level + 1, ancestor >> 1, SF_TREE), path + N * level, ancestor & 1);
++        Climb(hash, node, Address(height + level + 1, ancestor >> 1, SF_TREE), path + N * level, index & 1);
+     }
+     return memcmp(node, sfRoot, N) == 0;
+ }

@@ -1,0 +1,13 @@
+diff --git a/src/crypto/shrincs.cpp b/src/crypto/shrincs.cpp
+index 5317b2727..ec0052a1a 100644
+--- a/src/crypto/shrincs.cpp
++++ b/src/crypto/shrincs.cpp
+@@ -258,7 +258,7 @@ void SplitDigest(const unsigned char digest[32], uint64_t& tree, uint32_t& leaf)
+     // 17 bytes for FORS, then 36 bits of tree index and 9 of leaf index.
+     tree = 0;
+     for (unsigned int i = 0; i < 5; i++) tree = (tree << 8) | digest[FORS_DIGEST + i];
+-    tree &= ((uint64_t)1 << (XMSS_HEIGHT * (LAYERS - 1))) - 1;
++    tree &= ((uint64_t)1 << (XMSS_HEIGHT * LAYERS)) - 1;
+     leaf = (((uint32_t)digest[FORS_DIGEST + 5] << 8) | digest[FORS_DIGEST + 6]) & ((1u << XMSS_HEIGHT) - 1);
+ }
+ 

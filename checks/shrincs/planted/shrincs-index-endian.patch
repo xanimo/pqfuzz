@@ -1,0 +1,13 @@
+diff --git a/src/crypto/shrincs.cpp b/src/crypto/shrincs.cpp
+index 5317b2727..cf24e4bb5 100644
+--- a/src/crypto/shrincs.cpp
++++ b/src/crypto/shrincs.cpp
+@@ -305,7 +305,7 @@ bool VerifyStateful(const unsigned char* pkSeed, const unsigned char* slRoot, co
+     const unsigned int indexBytes = ((depth < INDEX_BITS ? depth : INDEX_BITS) + 7) / 8;
+     const unsigned char* R = sig + 1;
+     uint64_t index = 0;
+-    for (unsigned int i = 0; i < indexBytes; i++) index = (index << 8) | sig[17 + i];
++    for (unsigned int i = 0; i < indexBytes; i++) index |= (uint64_t)sig[17 + i] << (8 * i);
+     if (depth < INDEX_BITS && (index >> depth) != 0) return false;
+     const unsigned char* wots = sig + 17 + indexBytes;
+     const unsigned char* path = wots + C_SIG;

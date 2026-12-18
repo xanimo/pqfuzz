@@ -1,0 +1,13 @@
+diff --git a/src/crypto/shrincs.cpp b/src/crypto/shrincs.cpp
+index 5317b2727..4f1046f56 100644
+--- a/src/crypto/shrincs.cpp
++++ b/src/crypto/shrincs.cpp
+@@ -259,7 +259,7 @@ void SplitDigest(const unsigned char digest[32], uint64_t& tree, uint32_t& leaf)
+     tree = 0;
+     for (unsigned int i = 0; i < 5; i++) tree = (tree << 8) | digest[FORS_DIGEST + i];
+     tree &= ((uint64_t)1 << (XMSS_HEIGHT * (LAYERS - 1))) - 1;
+-    leaf = (((uint32_t)digest[FORS_DIGEST + 5] << 8) | digest[FORS_DIGEST + 6]) & ((1u << XMSS_HEIGHT) - 1);
++    leaf = (((uint32_t)digest[FORS_DIGEST + 5] << 8) | digest[FORS_DIGEST + 6]) & 0xff;
+ }
+ 
+ bool VerifyStateless(const unsigned char* pkSeed, const unsigned char* slRoot, const unsigned char* sfRoot,

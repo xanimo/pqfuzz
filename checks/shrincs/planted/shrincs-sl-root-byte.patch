@@ -1,0 +1,13 @@
+diff --git a/src/crypto/shrincs.cpp b/src/crypto/shrincs.cpp
+index 5317b2727..8c174fe8d 100644
+--- a/src/crypto/shrincs.cpp
++++ b/src/crypto/shrincs.cpp
+@@ -293,7 +293,7 @@ bool VerifyStateless(const unsigned char* pkSeed, const unsigned char* slRoot, c
+         leaf = (uint32_t)tree & ((1u << XMSS_HEIGHT) - 1);
+         tree >>= XMSS_HEIGHT;
+     }
+-    return memcmp(node, slRoot, N) == 0;
++    return memcmp(node, slRoot, N - 1) == 0;
+ }
+ 
+ bool VerifyStateful(const unsigned char* pkSeed, const unsigned char* slRoot, const unsigned char* sfRoot,

@@ -1,0 +1,13 @@
+diff --git a/src/crypto/shrincs.cpp b/src/crypto/shrincs.cpp
+index 5317b2727..5f9358cef 100644
+--- a/src/crypto/shrincs.cpp
++++ b/src/crypto/shrincs.cpp
+@@ -328,7 +328,7 @@ bool VerifyStateful(const unsigned char* pkSeed, const unsigned char* slRoot, co
+     unsigned char grind[32 + 8 + 2] = {0}, mapped[N];
+     memcpy(grind, digest, 32);
+     grind[40] = wots[0];
+-    grind[41] = wots[1];
++    grind[41] = wots[0];
+     hash(mapped, counterAddress.b, 10, grind, sizeof(grind));
+     unsigned int steps[C_CHAINS], sum = 0;
+     Nibbles(steps, mapped, C_CHAINS);

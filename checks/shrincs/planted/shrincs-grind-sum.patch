@@ -1,0 +1,13 @@
+diff --git a/src/crypto/shrincs.cpp b/src/crypto/shrincs.cpp
+index 5317b2727..b67b19869 100644
+--- a/src/crypto/shrincs.cpp
++++ b/src/crypto/shrincs.cpp
+@@ -333,7 +333,7 @@ bool VerifyStateful(const unsigned char* pkSeed, const unsigned char* slRoot, co
+     unsigned int steps[C_CHAINS], sum = 0;
+     Nibbles(steps, mapped, C_CHAINS);
+     for (unsigned int i = 0; i < C_CHAINS; i++) sum += steps[i];
+-    if (sum != C_SUM) return false;
++    if (sum > C_SUM) return false;
+ 
+     unsigned char ends[N * C_CHAINS], node[N];
+     for (unsigned int i = 0; i < C_CHAINS; i++) {

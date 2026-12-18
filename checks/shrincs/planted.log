@@ -1,0 +1,88 @@
+shrincs-ancestor-shift
+  disagree: none
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 0
+shrincs-chain-end
+  disagree: b-first-right 4/1280, b-valid 256/256, b-valid-emptymsg 4/4, b-valid-index 255/255, b-valid-maxindex 255/255, counter 7/786, valid-balanced6 6/6, valid-unbalanced 256/256, 
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 0
+shrincs-counter-byte
+  disagree: b-first-right 4/1280, b-valid 252/256, b-valid-emptymsg 4/4, b-valid-index 250/255, b-valid-maxindex 252/255, counter 7/786, valid-balanced6 6/6, valid-unbalanced 252/256, 
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 0
+shrincs-empty
+  disagree: runner died rc=139 (), 
+  sanitizer: mut/src/crypto/shrincs.cpp:367:40: runtime error: load of null pointer of type 'const unsigned char'
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 0
+shrincs-grind-sum
+  disagree: b-counter-low 9/9, 
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 0
+shrincs-index-bits64
+  disagree: b-first-right 2/1280, b-valid 224/256, b-valid-emptymsg 2/4, b-valid-index 223/255, b-valid-maxindex 223/255, counter 6/786, valid-unbalanced 224/256, 
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 1
+shrincs-index-cap
+  disagree: b-first-right 2/1280, b-valid 224/256, b-valid-emptymsg 2/4, b-valid-index 223/255, b-valid-maxindex 223/255, counter 6/786, valid-unbalanced 224/256, 
+  sanitizer: ERROR: AddressSanitizer: heap-buffer-overflow on address 0x51b000058c87 at pc 0x556b074cf1a6 bp 0x7ffd43997b10 sp 0x7ffd439972d0
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 0
+shrincs-index-endian
+  disagree: b-first-right 3/1280, b-valid 247/256, b-valid-emptymsg 2/4, b-valid-index 247/255, b-valid-maxindex 21/255, counter 7/786, valid-unbalanced 247/256, 
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 0
+shrincs-index-range-32
+  disagree: none
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 0
+shrincs-index-range
+  disagree: b-index-oob 29/62, 
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 0
+shrincs-indicator-dispatch
+  disagree: b-first-right 1/1280, b-valid 1/256, b-valid-emptymsg 1/4, b-valid-index 1/255, b-valid-maxindex 1/255, valid-unbalanced 1/256, 
+  sanitizer: ERROR: AddressSanitizer: heap-buffer-overflow on address 0x5160000002a4 at pc 0x55dd960301a6 bp 0x7ffee36d0d50 sp 0x7ffee36d0510
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 0
+shrincs-indicator-size
+  disagree: b-first-right 1/1280, b-valid 1/256, b-valid-emptymsg 1/4, b-valid-index 1/255, b-valid-maxindex 1/255, valid-unbalanced 1/256, 
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 0
+shrincs-length
+  disagree: b-over 258/258, b-over16 256/256, long 262/262, 
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 0
+shrincs-path-order
+  disagree: b-first-right 3/1280, b-valid 255/256, b-valid-emptymsg 3/4, b-valid-index 254/255, b-valid-maxindex 254/255, counter 7/786, valid-balanced6 6/6, valid-unbalanced 255/256, 
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 0
+shrincs-path-side
+  disagree: b-first-right 3/1280, b-valid 254/256, b-valid-emptymsg 2/4, b-valid-index 251/255, b-valid-maxindex 223/255, counter 7/786, valid-balanced6 4/6, valid-unbalanced 254/256, 
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 0
+shrincs-root-byte
+  disagree: b-root-byte 9/18, 
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 0
+shrincs-sl-bind
+  disagree: b-first-right 1/1280, b-sl-valid 2/2, valid-stateless 2/2, 
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 23
+shrincs-sl-leafmask
+  disagree: b-first-right 1/1280, b-sl-valid 1/2, valid-stateless 1/2, 
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 8
+shrincs-sl-root-byte
+  disagree: b-sl-root-byte 1/2, 
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 0
+shrincs-sl-treemask
+  disagree: b-first-right 1/1280, b-sl-valid 1/2, valid-stateless 1/2, 
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 23
+shrincs-tw-checksum-top
+  disagree: none
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 0
+shrincs-tw-checksum
+  disagree: b-first-right 1/1280, b-sl-valid 2/2, valid-stateless 2/2, 
+  sanitizer: none
+  signer: keys 20, stateless signatures 23 (refused by both 6), differences 23

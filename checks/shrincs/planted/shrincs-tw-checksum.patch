@@ -1,0 +1,13 @@
+diff --git a/src/crypto/shrincs.cpp b/src/crypto/shrincs.cpp
+index 5317b2727..cc7055620 100644
+--- a/src/crypto/shrincs.cpp
++++ b/src/crypto/shrincs.cpp
+@@ -118,7 +118,7 @@ void WotsTwSteps(unsigned int steps[TW_CHAINS], const unsigned char message[N])
+     for (unsigned int i = 0; i < 32; i++) checksum -= steps[i];
+     steps[32] = (checksum >> 8) & 15;
+     steps[33] = (checksum >> 4) & 15;
+-    steps[34] = checksum & 15;
++    steps[34] = checksum & 7;
+ }
+ 
+ /** The WOTS-TW public key a signature of a 16-byte message leads to. */

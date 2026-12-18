@@ -1,0 +1,13 @@
+diff --git a/src/crypto/shrincs.cpp b/src/crypto/shrincs.cpp
+index 5317b2727..9e1816194 100644
+--- a/src/crypto/shrincs.cpp
++++ b/src/crypto/shrincs.cpp
+@@ -270,7 +270,7 @@ bool VerifyStateless(const unsigned char* pkSeed, const unsigned char* slRoot, c
+     bound[0] = 0;
+     bound[1] = (unsigned char)ctxlen;
+     if (ctxlen) memcpy(bound + 2, ctx, ctxlen);
+-    memcpy(bound + 2 + ctxlen, sfRoot, N);
++    memcpy(bound + 2 + ctxlen, slRoot, N);
+     static const unsigned char PAD[4] = {0};
+     unsigned char digest[32];
+     MessageDigest(digest, sig, pkSeed, slRoot, bound, 2 + ctxlen + N, msg, msglen, PAD, sizeof(PAD));
