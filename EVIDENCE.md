@@ -146,6 +146,21 @@ memory safety of the verifiers, with ESBMC 8.8.0 and the hash functions replaced
 
 constant time of the signers: valgrind memcheck with the secret key and the signing randomness marked undefined, over 2 signings or key generations a function with gcc and clang. every report was read against the source and is a rejection outcome, a value that is in the signature, or a gcc stack slot reused for a constant. in a copy with those 19 points marked public, memcheck over 5 runs a function reports nothing for the four signers and one line for falcon key generation, which is the redraw condition already on the list. binsec checkct finds the eleven functions of `falcon512_fpr.cpp` free of secret-dependent branches and addresses on every path. the memcheck runs were repeated on the machine of the fuzz runs with gcc 13.3, clang 18.1.3 and valgrind 3.22.0 and gave the same counts.
 
+## shrincs
+
+`src/crypto/shrincs.cpp` and `shrincs.h` are from xanimo/dogecoin at 96527b1685 (`review/pq-hd-address`), which follows draft BIP 363 at SHRINCS/shrincs-bip cd5a7f96b9. the reference is Python, so `shrincs_verify` runs the in-house verifier alone under AddressSanitizer and UndefinedBehaviorSanitizer and aborts on an accepted signature of the wrong length for its first byte. the verdicts are compared afterwards: `shrincs_replay.py` prints the reference's for each kept input and `build/shrincs_replay` the in-house ones.
+
+17 to 18 december 2026, same machine and flags, 28800 seconds and four processes at nice 10, started from 1012 seeds that `shrincs_seeds.py` takes from cases signed and mutated with the reference, which are stateful signatures at each of 256 depths of an unbalanced tree, 6 of a balanced tree of depth 6 and stateless ones.
+
+```
+harness          processes  inputs      crashes  kept  reference accepts  verdicts that differ
+shrincs_verify   4          706667386   0        1202  275                0
+```
+
+two stateless signatures made with the reference, one with an empty context and one with a 255-byte context and an empty message, were added after the run and both verifiers accept them. the 1204 inputs reach every line of `ShrincsVerify`, `VerifyStateful`, `VerifyStateless` and the functions under them, and every branch but `ctxlen > 255`, which the one-byte length in the harness input cannot reach.
+
+`ShrincsKeyGen` and `ShrincsSignStateless` are not run here, no change was planted in the verifier, and the comparison is over the inputs kept and not over the 706667386.
+
 ## not done
 
 no audit and no review by anyone outside the project. the big-endian replay was not repeated on a second machine; the binsec runs and the ESBMC runs that finished were, with the same verdicts, and `checks/rerun/RERUN.md` has them. memory safety is not machine-proven for the composition of the slh-dsa verifier, for falcon's `Decompress` or for the body of `Falcon512Verify`, nor past the stated loop bounds in ml-dsa. constant time of the signers is tested on the paths a few signings took and proven only for `falcon512_fpr.cpp`, on x86_64 only, and the hash functions are in neither check. the comparison proofs are for gcc and clang at -O2 on x86_64. the falcon sampler table is compared with PQClean's and not with the specification. no real big-endian hardware.

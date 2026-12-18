@@ -91,3 +91,11 @@ SECP ?= $(SRC)/src/secp256k1
 BENCH_SRC = falcon512 falcon512_fft falcon512_fpr falcon512_ntru shake mldsa44 mldsa87 slhdsa_sha2_128s sha256 hmac_sha256
 $(B)/bench: bench.cpp
 	g++ -O2 -std=c++11 -DHAVE_CONFIG_H -I$(CURDIR)/cfg -I$(CURDIR)/cfg/config -I$(SRC)/src -I$(SECP)/include $< $(BENCH_SRC:%=$(SRC)/src/crypto/%.cpp) $(SECP)/.libs/libsecp256k1.a -lgmp -o $@
+
+# SHRINCS, whose reference is Python: a harness with no second verifier, and its replay.
+SHR_OWN = shrincs sha256 hmac_sha256
+shrincs: $(B)/shrincs_verify $(B)/shrincs_replay
+$(B)/shrincs_verify: shrincs_verify.cpp $(SHR_OWN:%=$(B)/own_%.o)
+	$(CXX) $(FLAGS) -fsanitize=fuzzer -I$(SRC)/src $^ -o $@
+$(B)/shrincs_replay: shrincs_verify.cpp $(SHR_OWN:%=$(B)/own_%.o)
+	$(CXX) $(FLAGS) $(FZ) -DREPLAY -I$(SRC)/src $^ -o $@
