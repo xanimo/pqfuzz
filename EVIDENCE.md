@@ -121,6 +121,17 @@ ml-dsa-87           298.1, 315.3   7.03, 7.38
 slh-dsa-sha2-128s   667.0, 696.9   15.72, 16.30
 ```
 
+the same on an Apple M2 with Apple clang 21.0.0 -O2, three runs with a load average of about 4.6 from other programs. libsecp256k1 is the same subtree, 44c2452fd, and has no assembly on arm64.
+
+```
+algorithm           us/verify             x ecdsa
+ecdsa secp256k1     28.1, 28.0, 27.9      1.00
+falcon-512          13.8, 13.8, 13.6      0.49, 0.49, 0.49
+ml-dsa-44           48.2, 47.8, 48.1      1.71, 1.71, 1.72
+ml-dsa-87           126.5, 128.7, 127.1   4.50, 4.59, 4.55
+slh-dsa-sha2-128s   444.2, 444.7, 440.4   15.81, 15.87, 15.76
+```
+
 ## vectors for falcon-512 and slh-dsa
 
 `vectors/` is three files of `src/test/data` at e2d961b142: the falcon round 3 submission's known answers and the NIST ACVP key generation, signature verification and deterministic signature generation groups for SLH-DSA-SHA2-128s. `python3 kat.py vectors/*.json | build/kat`.
