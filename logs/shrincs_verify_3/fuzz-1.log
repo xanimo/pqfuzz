@@ -1,0 +1,31 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3372061541
+INFO: Loaded 1 modules   (394 inline 8-bit counters): 394 [0x565204e09e78, 0x565204e0a002), 
+INFO: Loaded 1 PC tables (394 PCs): 394 [0x565204e0a008,0x565204e0b8a8), 
+INFO:     2570 files found in /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+INFO: seed corpus: files: 2570 min: 1b max: 6434b total: 6387199b rss: 34Mb
+#2571	INITED cov: 90 ft: 241 corp: 80/146Kb exec/s: 0 rss: 92Mb
+#16384	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 6578 exec/s: 8192 rss: 159Mb
+#32768	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 6746 exec/s: 6553 rss: 247Mb
+#65536	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 7070 exec/s: 7281 rss: 397Mb
+#131072	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 7718 exec/s: 7281 rss: 416Mb
+#262144	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 8192 exec/s: 7489 rss: 416Mb
+#524288	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 8192 exec/s: 7489 rss: 416Mb
+#1048576	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 8192 exec/s: 7133 rss: 416Mb
+#2097152	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 8192 exec/s: 6374 rss: 416Mb
+#4194304	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 8192 exec/s: 5966 rss: 416Mb
+#8388608	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 8192 exec/s: 6026 rss: 416Mb
+#16777216	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 8192 exec/s: 5249 rss: 416Mb
+Loaded 1024/2571 files from /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+Loaded 2048/2571 files from /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+#33554432	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 8192 exec/s: 5760 rss: 416Mb
+#67108864	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 8192 exec/s: 5906 rss: 416Mb
+#81952573	RELOAD cov: 90 ft: 242 corp: 81/152Kb lim: 8192 exec/s: 5889 rss: 416Mb
+#134217728	pulse  cov: 90 ft: 242 corp: 81/152Kb lim: 8192 exec/s: 6351 rss: 416Mb
+#188716002	DONE   cov: 90 ft: 242 corp: 81/152Kb lim: 8192 exec/s: 6552 rss: 416Mb
+Done 188716002 runs in 28801 second(s)
+stat::number_of_executed_units: 188716002
+stat::average_exec_per_sec:     6552
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              416

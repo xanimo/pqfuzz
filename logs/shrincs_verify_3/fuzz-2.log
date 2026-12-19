@@ -1,0 +1,39 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3377100648
+INFO: Loaded 1 modules   (394 inline 8-bit counters): 394 [0x5c7fc6c89e78, 0x5c7fc6c8a002), 
+INFO: Loaded 1 PC tables (394 PCs): 394 [0x5c7fc6c8a008,0x5c7fc6c8b8a8), 
+INFO:     2570 files found in /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+INFO: seed corpus: files: 2570 min: 1b max: 6434b total: 6387199b rss: 34Mb
+#2571	INITED cov: 90 ft: 241 corp: 77/149Kb exec/s: 2571 rss: 92Mb
+#16384	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 6578 exec/s: 5461 rss: 167Mb
+#32768	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 6746 exec/s: 6553 rss: 256Mb
+#65536	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 7070 exec/s: 6553 rss: 407Mb
+#131072	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 7718 exec/s: 6898 rss: 414Mb
+#262144	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 6721 rss: 414Mb
+#524288	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 6898 rss: 414Mb
+#1048576	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 6432 rss: 414Mb
+#2097152	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 5637 rss: 414Mb
+#4194304	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 5629 rss: 414Mb
+#8388608	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 5710 rss: 414Mb
+#16777216	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 4982 rss: 414Mb
+#24047155	REDUCE cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 5279 rss: 414Mb L: 629/6434 MS: 4 ShuffleBytes-ChangeASCIIInt-ChangeByte-EraseBytes-
+Loaded 1024/2571 files from /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+Loaded 2048/2571 files from /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+#28506792	REDUCE cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 5406 rss: 414Mb L: 915/6434 MS: 4 CMP-ChangeByte-ChangeBit-EraseBytes- DE: "\001\235"-
+#33554432	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 5518 rss: 414Mb
+#67108864	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 5770 rss: 414Mb
+#80428434	NEW    cov: 90 ft: 242 corp: 78/154Kb lim: 8192 exec/s: 5779 rss: 414Mb L: 5863/6434 MS: 2 ChangeBit-CMP- DE: "\"\000"-
+#81262238	REDUCE cov: 90 ft: 242 corp: 78/154Kb lim: 8192 exec/s: 5792 rss: 414Mb L: 899/6434 MS: 4 ChangeBit-ChangeBit-ChangeByte-EraseBytes-
+#90182129	REDUCE cov: 90 ft: 242 corp: 78/154Kb lim: 8192 exec/s: 5925 rss: 414Mb L: 764/6434 MS: 1 EraseBytes-
+#134217728	pulse  cov: 90 ft: 242 corp: 78/154Kb lim: 8192 exec/s: 6321 rss: 414Mb
+#188751409	DONE   cov: 90 ft: 242 corp: 78/154Kb lim: 8192 exec/s: 6553 rss: 414Mb
+###### Recommended dictionary. ######
+"\001\235" # Uses: 9066003
+"\"\000" # Uses: 4628593
+###### End of recommended dictionary. ######
+Done 188751409 runs in 28801 second(s)
+stat::number_of_executed_units: 188751409
+stat::average_exec_per_sec:     6553
+stat::new_units_added:          5
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              414

@@ -188,7 +188,16 @@ shrincs_verify   4          575528619   0        2570  1054               0
 
 the run added 33 inputs and the reference refuses all of them.
 
-not done: the last 5294 seconds of that run, stateful signing which `shrincs.cpp` does not have, and a machine check of the parser, which is read in `checks/shrincs/README.md`.
+18 to 19 december 2026, the same harness from those 2570 inputs, four processes at nice 10 for 28800 seconds.
+
+```
+harness          processes  inputs      crashes  kept  reference accepts  verdicts that differ
+shrincs_verify   4          752603240   0        2578  1054               0
+```
+
+the run added 8 inputs and the reference refuses all of them.
+
+not done: stateful signing which `shrincs.cpp` does not have, and a machine check of the parser, which is read in `checks/shrincs/README.md`.
 
 ## not done
 

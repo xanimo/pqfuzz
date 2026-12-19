@@ -1,0 +1,191 @@
+/home/bluezr/source/repos/pqfuzz/build/shrincs_verify -max_total_time=28800 -max_len=8192 -print_final_stats=1 -artifact_prefix=/home/bluezr/source/repos/pqfuzz/artifacts/shrincs_verify/ /home/bluezr/source/repos/pqfuzz/corpus/shrincs >fuzz-2.log 2>&1
+/home/bluezr/source/repos/pqfuzz/build/shrincs_verify -max_total_time=28800 -max_len=8192 -print_final_stats=1 -artifact_prefix=/home/bluezr/source/repos/pqfuzz/artifacts/shrincs_verify/ /home/bluezr/source/repos/pqfuzz/corpus/shrincs >fuzz-1.log 2>&1
+/home/bluezr/source/repos/pqfuzz/build/shrincs_verify -max_total_time=28800 -max_len=8192 -print_final_stats=1 -artifact_prefix=/home/bluezr/source/repos/pqfuzz/artifacts/shrincs_verify/ /home/bluezr/source/repos/pqfuzz/corpus/shrincs >fuzz-0.log 2>&1
+/home/bluezr/source/repos/pqfuzz/build/shrincs_verify -max_total_time=28800 -max_len=8192 -print_final_stats=1 -artifact_prefix=/home/bluezr/source/repos/pqfuzz/artifacts/shrincs_verify/ /home/bluezr/source/repos/pqfuzz/corpus/shrincs >fuzz-3.log 2>&1
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+pulse...
+================== Job 2 exited with exit code 0 ============
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3377100648
+INFO: Loaded 1 modules   (394 inline 8-bit counters): 394 [0x5c7fc6c89e78, 0x5c7fc6c8a002), 
+INFO: Loaded 1 PC tables (394 PCs): 394 [0x5c7fc6c8a008,0x5c7fc6c8b8a8), 
+INFO:     2570 files found in /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+INFO: seed corpus: files: 2570 min: 1b max: 6434b total: 6387199b rss: 34Mb
+#2571	INITED cov: 90 ft: 241 corp: 77/149Kb exec/s: 2571 rss: 92Mb
+#16384	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 6578 exec/s: 5461 rss: 167Mb
+#32768	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 6746 exec/s: 6553 rss: 256Mb
+#65536	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 7070 exec/s: 6553 rss: 407Mb
+#131072	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 7718 exec/s: 6898 rss: 414Mb
+#262144	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 6721 rss: 414Mb
+#524288	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 6898 rss: 414Mb
+#1048576	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 6432 rss: 414Mb
+#2097152	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 5637 rss: 414Mb
+#4194304	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 5629 rss: 414Mb
+#8388608	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 5710 rss: 414Mb
+#16777216	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 4982 rss: 414Mb
+#24047155	REDUCE cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 5279 rss: 414Mb L: 629/6434 MS: 4 ShuffleBytes-ChangeASCIIInt-ChangeByte-EraseBytes-
+Loaded 1024/2571 files from /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+Loaded 2048/2571 files from /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+#28506792	REDUCE cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 5406 rss: 414Mb L: 915/6434 MS: 4 CMP-ChangeByte-ChangeBit-EraseBytes- DE: "\001\235"-
+#33554432	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 5518 rss: 414Mb
+#67108864	pulse  cov: 90 ft: 241 corp: 77/149Kb lim: 8192 exec/s: 5770 rss: 414Mb
+#80428434	NEW    cov: 90 ft: 242 corp: 78/154Kb lim: 8192 exec/s: 5779 rss: 414Mb L: 5863/6434 MS: 2 ChangeBit-CMP- DE: "\"\000"-
+#81262238	REDUCE cov: 90 ft: 242 corp: 78/154Kb lim: 8192 exec/s: 5792 rss: 414Mb L: 899/6434 MS: 4 ChangeBit-ChangeBit-ChangeByte-EraseBytes-
+#90182129	REDUCE cov: 90 ft: 242 corp: 78/154Kb lim: 8192 exec/s: 5925 rss: 414Mb L: 764/6434 MS: 1 EraseBytes-
+#134217728	pulse  cov: 90 ft: 242 corp: 78/154Kb lim: 8192 exec/s: 6321 rss: 414Mb
+#188751409	DONE   cov: 90 ft: 242 corp: 78/154Kb lim: 8192 exec/s: 6553 rss: 414Mb
+###### Recommended dictionary. ######
+"\001\235" # Uses: 9066003
+"\"\000" # Uses: 4628593
+###### End of recommended dictionary. ######
+Done 188751409 runs in 28801 second(s)
+stat::number_of_executed_units: 188751409
+stat::average_exec_per_sec:     6553
+stat::new_units_added:          5
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              414
+================== Job 1 exited with exit code 0 ============
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3372061541
+INFO: Loaded 1 modules   (394 inline 8-bit counters): 394 [0x565204e09e78, 0x565204e0a002), 
+INFO: Loaded 1 PC tables (394 PCs): 394 [0x565204e0a008,0x565204e0b8a8), 
+INFO:     2570 files found in /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+INFO: seed corpus: files: 2570 min: 1b max: 6434b total: 6387199b rss: 34Mb
+#2571	INITED cov: 90 ft: 241 corp: 80/146Kb exec/s: 0 rss: 92Mb
+#16384	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 6578 exec/s: 8192 rss: 159Mb
+#32768	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 6746 exec/s: 6553 rss: 247Mb
+#65536	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 7070 exec/s: 7281 rss: 397Mb
+#131072	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 7718 exec/s: 7281 rss: 416Mb
+#262144	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 8192 exec/s: 7489 rss: 416Mb
+#524288	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 8192 exec/s: 7489 rss: 416Mb
+#1048576	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 8192 exec/s: 7133 rss: 416Mb
+#2097152	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 8192 exec/s: 6374 rss: 416Mb
+#4194304	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 8192 exec/s: 5966 rss: 416Mb
+#8388608	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 8192 exec/s: 6026 rss: 416Mb
+#16777216	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 8192 exec/s: 5249 rss: 416Mb
+Loaded 1024/2571 files from /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+Loaded 2048/2571 files from /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+#33554432	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 8192 exec/s: 5760 rss: 416Mb
+#67108864	pulse  cov: 90 ft: 241 corp: 80/146Kb lim: 8192 exec/s: 5906 rss: 416Mb
+#81952573	RELOAD cov: 90 ft: 242 corp: 81/152Kb lim: 8192 exec/s: 5889 rss: 416Mb
+#134217728	pulse  cov: 90 ft: 242 corp: 81/152Kb lim: 8192 exec/s: 6351 rss: 416Mb
+#188716002	DONE   cov: 90 ft: 242 corp: 81/152Kb lim: 8192 exec/s: 6552 rss: 416Mb
+Done 188716002 runs in 28801 second(s)
+stat::number_of_executed_units: 188716002
+stat::average_exec_per_sec:     6552
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              416
+================== Job 0 exited with exit code 0 ============
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3371914221
+INFO: Loaded 1 modules   (394 inline 8-bit counters): 394 [0x5fdde3899e78, 0x5fdde389a002), 
+INFO: Loaded 1 PC tables (394 PCs): 394 [0x5fdde389a008,0x5fdde389b8a8), 
+INFO:     2570 files found in /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+INFO: seed corpus: files: 2570 min: 1b max: 6434b total: 6387199b rss: 34Mb
+#2571	INITED cov: 90 ft: 241 corp: 80/151Kb exec/s: 2571 rss: 92Mb
+#16384	pulse  cov: 90 ft: 241 corp: 80/151Kb lim: 6578 exec/s: 8192 rss: 162Mb
+#32768	pulse  cov: 90 ft: 241 corp: 80/151Kb lim: 6746 exec/s: 6553 rss: 247Mb
+#65536	pulse  cov: 90 ft: 241 corp: 80/151Kb lim: 7070 exec/s: 7281 rss: 398Mb
+#131072	pulse  cov: 90 ft: 241 corp: 80/151Kb lim: 7718 exec/s: 6898 rss: 416Mb
+#262144	pulse  cov: 90 ft: 241 corp: 80/151Kb lim: 8192 exec/s: 7281 rss: 416Mb
+#524288	pulse  cov: 90 ft: 241 corp: 80/151Kb lim: 8192 exec/s: 7182 rss: 416Mb
+#1048576	pulse  cov: 90 ft: 241 corp: 80/151Kb lim: 8192 exec/s: 6594 rss: 416Mb
+#2097152	pulse  cov: 90 ft: 241 corp: 80/151Kb lim: 8192 exec/s: 5607 rss: 416Mb
+#4194304	pulse  cov: 90 ft: 241 corp: 80/151Kb lim: 8192 exec/s: 5652 rss: 416Mb
+#8388608	pulse  cov: 90 ft: 241 corp: 80/151Kb lim: 8192 exec/s: 5749 rss: 416Mb
+#16777216	pulse  cov: 90 ft: 241 corp: 80/151Kb lim: 8192 exec/s: 5111 rss: 416Mb
+Loaded 1024/2571 files from /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+Loaded 2048/2571 files from /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+#33554432	pulse  cov: 90 ft: 241 corp: 80/151Kb lim: 8192 exec/s: 5574 rss: 416Mb
+#67108864	pulse  cov: 90 ft: 241 corp: 80/151Kb lim: 8192 exec/s: 5730 rss: 416Mb
+#79586991	RELOAD cov: 90 ft: 242 corp: 81/157Kb lim: 8192 exec/s: 5719 rss: 416Mb
+#103869471	REDUCE cov: 90 ft: 242 corp: 81/157Kb lim: 8192 exec/s: 6005 rss: 416Mb L: 852/6434 MS: 2 EraseBytes-ChangeByte-
+#104324698	REDUCE cov: 90 ft: 242 corp: 81/157Kb lim: 8192 exec/s: 6009 rss: 416Mb L: 629/6434 MS: 1 EraseBytes-
+#134217728	pulse  cov: 90 ft: 242 corp: 81/157Kb lim: 8192 exec/s: 6213 rss: 416Mb
+#164281319	REDUCE cov: 90 ft: 242 corp: 81/157Kb lim: 8192 exec/s: 6337 rss: 416Mb L: 702/6434 MS: 1 EraseBytes-
+#184121229	DONE   cov: 90 ft: 242 corp: 81/157Kb lim: 8192 exec/s: 6392 rss: 416Mb
+Done 184121229 runs in 28801 second(s)
+stat::number_of_executed_units: 184121229
+stat::average_exec_per_sec:     6392
+stat::new_units_added:          3
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              416
+================== Job 3 exited with exit code 0 ============
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3371939598
+INFO: Loaded 1 modules   (394 inline 8-bit counters): 394 [0x6504d59a9e78, 0x6504d59aa002), 
+INFO: Loaded 1 PC tables (394 PCs): 394 [0x6504d59aa008,0x6504d59ab8a8), 
+INFO:     2570 files found in /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+INFO: seed corpus: files: 2570 min: 1b max: 6434b total: 6387199b rss: 35Mb
+#2571	INITED cov: 90 ft: 241 corp: 77/139Kb exec/s: 0 rss: 92Mb
+#16384	pulse  cov: 90 ft: 241 corp: 77/139Kb lim: 6578 exec/s: 8192 rss: 160Mb
+#32768	pulse  cov: 90 ft: 241 corp: 77/139Kb lim: 6746 exec/s: 6553 rss: 244Mb
+#65536	pulse  cov: 90 ft: 241 corp: 77/139Kb lim: 7070 exec/s: 7281 rss: 398Mb
+#131072	pulse  cov: 90 ft: 241 corp: 77/139Kb lim: 7718 exec/s: 7281 rss: 417Mb
+#262144	pulse  cov: 90 ft: 241 corp: 77/139Kb lim: 8192 exec/s: 7281 rss: 417Mb
+#524288	pulse  cov: 90 ft: 241 corp: 77/139Kb lim: 8192 exec/s: 7489 rss: 417Mb
+#1048576	pulse  cov: 90 ft: 241 corp: 77/139Kb lim: 8192 exec/s: 7182 rss: 417Mb
+#2097152	pulse  cov: 90 ft: 241 corp: 77/139Kb lim: 8192 exec/s: 6374 rss: 417Mb
+#4194304	pulse  cov: 90 ft: 241 corp: 77/139Kb lim: 8192 exec/s: 6009 rss: 417Mb
+#8388608	pulse  cov: 90 ft: 241 corp: 77/139Kb lim: 8192 exec/s: 6096 rss: 417Mb
+#16777216	pulse  cov: 90 ft: 241 corp: 77/139Kb lim: 8192 exec/s: 5331 rss: 417Mb
+Loaded 1024/2571 files from /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+Loaded 2048/2571 files from /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+#33554432	pulse  cov: 90 ft: 241 corp: 77/139Kb lim: 8192 exec/s: 5802 rss: 417Mb
+#67108864	pulse  cov: 90 ft: 241 corp: 77/139Kb lim: 8192 exec/s: 5974 rss: 417Mb
+#82873756	RELOAD cov: 90 ft: 242 corp: 78/145Kb lim: 8192 exec/s: 5955 rss: 417Mb
+#134217728	pulse  cov: 90 ft: 242 corp: 78/145Kb lim: 8192 exec/s: 6427 rss: 417Mb
+#191014600	DONE   cov: 90 ft: 242 corp: 78/145Kb lim: 8192 exec/s: 6632 rss: 417Mb
+Done 191014600 runs in 28801 second(s)
+stat::number_of_executed_units: 191014600
+stat::average_exec_per_sec:     6632
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              417
