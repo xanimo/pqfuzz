@@ -73,12 +73,13 @@ falcon    Finish reads buf[pos / 8] with pos % 8 == 0 falcon_verify, heap-buffer
 slh-dsa   context left out of the message             slhdsa_verify                    20 s
 slh-dsa   leaf index masked to 8 bits                 slhdsa_verify                    11 s
 slh-dsa   signature longer than 7856 accepted         slhdsa_verify                    273 s
-slh-dsa   last byte of the root not compared          not found                        1940021 inputs, 1500 s
+slh-dsa   last byte of the root not compared          not by mutation, 1 of 16 inputs  1940021 inputs, 1500 s
+                                                      made with a secret key
 ```
 
 the two bit reader changes are `checks/planted/falcon-read.patch` and `checks/planted/falcon-finish.patch`, and each corpus file was run alone through `build/falcon_verify`.
 
-the last change is not found because the root is hashed into the slh-dsa message digest, so changing the key's last byte changes every index and the signature fails in both. an input that separates the two verifiers is a signature whose computed root matches the key in 15 bytes of 16. without the secret key that is a forgery against 120 bits, so no input made without it finds this change. the holder of a secret key can sign under its own key with the last root byte changed, which the correct verifier refuses and the changed one accepts, and that input was not made for slh-dsa. it was made for shrincs below, where it finds the same change. the 12 accepted corpus inputs with that key byte flipped are rejected by both.
+the last change is not found by mutation because the root is hashed into the slh-dsa message digest, so changing the key's last byte changes every index and the signature fails in both. an input that separates the two verifiers is a signature whose computed root matches the key in 15 bytes of 16. without the secret key that is a forgery against 120 bits, so no input made without it finds this change. the holder of a secret key can sign under its own key with the last root byte changed, which the correct verifier refuses and the changed one accepts. `mkseeds_rootbyte` makes 16 such inputs, one for each byte of the root, which are `corpus/slhdsa/root_byte_*`. both unchanged verifiers refuse all 16 and the changed one, `checks/planted/slhdsa-root-byte.patch`, accepts `root_byte_15` and stops on the disagreement. the 12 accepted corpus inputs with that key byte flipped are rejected by both.
 
 ml-dsa has a comparison of the same kind, where the challenge hash recomputed at the end is compared with the one in the signature and the challenge is derived from that one. the two loops are `slhdsa_sha2_128s.cpp` lines 392 to 394 over 16 bytes and `mldsa_impl.h` lines 601 to 603 over 32 bytes for ml-dsa-44 and 64 for ml-dsa-87. no run here tests their bounds, and the section on checks other than runs proves them.
 

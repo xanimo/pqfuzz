@@ -1,0 +1,11 @@
+--- a/src/crypto/slhdsa_sha2_128s.cpp
++++ b/src/crypto/slhdsa_sha2_128s.cpp
+@@ -390,7 +390,7 @@
+     }
+ 
+     unsigned char diff = 0;
+-    for (unsigned int i = 0; i < N; i++)
++    for (unsigned int i = 0; i < N - 1; i++)
+         diff |= node[i] ^ pk[N + i];
+     return diff == 0;
+ }

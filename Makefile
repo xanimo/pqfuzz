@@ -67,6 +67,8 @@ $(B)/mkseeds_falcon: mkseeds_fs.cpp $(FALCON_OWN:%=$(B)/own_%.o)
 	$(CXX) $(FLAGS) $(FZ) -std=c++11 -DFALCON -I$(SRC)/src $^ -o $@
 $(B)/mkseeds_slhdsa: mkseeds_fs.cpp $(SLH_OWN:%=$(B)/own_%.o)
 	$(CXX) $(FLAGS) $(FZ) -std=c++11 -I$(SRC)/src $^ -o $@
+$(B)/mkseeds_rootbyte: mkseeds_rootbyte.cpp $(SLH_OWN:%=$(B)/own_%.o)
+	$(CXX) $(FLAGS) $(FZ) -std=c++11 -I$(SRC)/src $^ -o $@
 
 # Wycheproof ML-DSA verify vectors through the in-house verifier.
 .PHONY: vectors
