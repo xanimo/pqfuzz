@@ -1,0 +1,12 @@
+mldsa44_verify   132 inputs, no disagreement
+mldsa87_verify   150 inputs, no disagreement
+mldsa44_diff     797 inputs, no disagreement
+mldsa87_diff     410 inputs, no disagreement
+falcon_verify    268 inputs, no disagreement
+slhdsa_verify    91 inputs, no disagreement
+falcon_diff      610 inputs, no disagreement
+slhdsa_diff      78 inputs, no disagreement
+180 passed, 0 failed
+241 passed, 0 failed
+falcon verify 40, slh-dsa keygen 10, slh-dsa sigver 42, slh-dsa siggen 4 passed, 0 failed
+exit 0

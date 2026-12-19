@@ -135,6 +135,8 @@ the 40 falcon cases are the 20 published signatures in the compressed and in the
 
 `replay.sh` builds every harness with `driver.cpp` in place of libFuzzer, replays each corpus and runs the vectors. `./replay.sh gcc g++` and `./replay.sh gcc g++ -m32` with gcc 13.3.0 and the same sanitizers both end with no disagreement in any of the eight harnesses, 180 and 241 wycheproof cases passed and the line above.
 
+arm64: `./replay.sh clang clang++` at dbdd1d1 on an Apple M2 with macOS 26.3.1 and Apple clang 21.0.0 ends the same way, and `checks/rerun/replay_arm64.log` is its output. `cfg/config/bitcoin-config.h` is empty on macOS for this. the 2570 inputs of `corpus/shrincs` get the same verdicts there from `shrincs_replay` under the sanitizers as on x86_64, and from the reference under python 3.9.6. libFuzzer is not in that toolchain, so nothing was fuzzed on arm64.
+
 ## checks other than runs
 
 `checks/REPORT.md` has the commands, tool versions, output and assumptions for the four below, and `checks/item1` to `checks/item4` have the scripts and logs. they were made at 6122c2c in an ubuntu 24.04 container, and `src` and the verify harnesses are unchanged since.

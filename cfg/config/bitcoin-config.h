@@ -1,4 +1,6 @@
-// Minimal stand-in for the configure output, glibc on little-endian.
+// Minimal stand-in for the configure output, glibc on little-endian. Empty on macOS,
+// where compat/ supplies the byte order functions.
+#ifndef __APPLE__
 #define HAVE_BYTESWAP_H 1
 #define HAVE_ENDIAN_H 1
 #define HAVE_DECL_BSWAP_16 1
@@ -16,3 +18,4 @@
 #define HAVE_DECL_HTOLE64 1
 #define HAVE_DECL_BE64TOH 1
 #define HAVE_DECL_LE64TOH 1
+#endif
