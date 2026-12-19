@@ -1,0 +1,37 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1308673830
+INFO: Loaded 1 modules   (394 inline 8-bit counters): 394 [0x5bccdec52e78, 0x5bccdec53002), 
+INFO: Loaded 1 PC tables (394 PCs): 394 [0x5bccdec53008,0x5bccdec548a8), 
+INFO:     2537 files found in /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+INFO: seed corpus: files: 2537 min: 1b max: 6434b total: 6376537b rss: 34Mb
+#2538	INITED cov: 90 ft: 240 corp: 78/145Kb exec/s: 0 rss: 91Mb
+#11576	REDUCE cov: 90 ft: 240 corp: 78/145Kb lim: 6530 exec/s: 11576 rss: 136Mb L: 53/6434 MS: 3 CMP-ChangeByte-EraseBytes- DE: "F\\\"\"\301-\032]\336\307 \264\300\004\263\350"-
+#16384	pulse  cov: 90 ft: 240 corp: 78/145Kb lim: 6566 exec/s: 8192 rss: 177Mb
+#30064	REDUCE cov: 90 ft: 240 corp: 78/145Kb lim: 6710 exec/s: 7516 rss: 252Mb L: 64/6434 MS: 1 EraseBytes-
+#32768	pulse  cov: 90 ft: 240 corp: 78/145Kb lim: 6734 exec/s: 8192 rss: 266Mb
+#54401	REDUCE cov: 90 ft: 240 corp: 78/145Kb lim: 6950 exec/s: 7771 rss: 378Mb L: 63/6434 MS: 3 CopyPart-EraseBytes-ChangeBit-
+#65536	pulse  cov: 90 ft: 240 corp: 78/145Kb lim: 7058 exec/s: 8192 rss: 410Mb
+#68285	REDUCE cov: 90 ft: 240 corp: 78/145Kb lim: 7082 exec/s: 8535 rss: 411Mb L: 62/6434 MS: 1 EraseBytes-
+#74364	REDUCE cov: 90 ft: 240 corp: 78/145Kb lim: 7142 exec/s: 8262 rss: 417Mb L: 58/6434 MS: 2 PersAutoDict-EraseBytes- DE: "F\\\"\"\301-\032]\336\307 \264\300\004\263\350"-
+#82245	REDUCE cov: 90 ft: 240 corp: 78/145Kb lim: 7214 exec/s: 8224 rss: 423Mb L: 56/6434 MS: 1 EraseBytes-
+#131072	pulse  cov: 90 ft: 240 corp: 78/145Kb lim: 7694 exec/s: 8192 rss: 427Mb
+#262144	pulse  cov: 90 ft: 240 corp: 78/145Kb lim: 8192 exec/s: 8192 rss: 427Mb
+#433785	REDUCE cov: 90 ft: 240 corp: 78/145Kb lim: 8192 exec/s: 7746 rss: 427Mb L: 53/6434 MS: 2 CMP-EraseBytes- DE: "\001\000\000\000"-
+#524288	pulse  cov: 90 ft: 240 corp: 78/145Kb lim: 8192 exec/s: 7710 rss: 427Mb
+#1048576	pulse  cov: 90 ft: 240 corp: 78/145Kb lim: 8192 exec/s: 6808 rss: 427Mb
+#2097152	pulse  cov: 90 ft: 240 corp: 78/145Kb lim: 8192 exec/s: 5391 rss: 427Mb
+#4194304	pulse  cov: 90 ft: 240 corp: 78/145Kb lim: 8192 exec/s: 3659 rss: 427Mb
+#8388608	pulse  cov: 90 ft: 240 corp: 78/145Kb lim: 8192 exec/s: 4052 rss: 427Mb
+#16777216	pulse  cov: 90 ft: 240 corp: 78/145Kb lim: 8192 exec/s: 4868 rss: 427Mb
+#33554432	pulse  cov: 90 ft: 240 corp: 78/145Kb lim: 8192 exec/s: 5561 rss: 427Mb
+#67108864	pulse  cov: 90 ft: 240 corp: 78/145Kb lim: 8192 exec/s: 5896 rss: 427Mb
+#95451043	REDUCE cov: 90 ft: 240 corp: 78/145Kb lim: 8192 exec/s: 5981 rss: 427Mb L: 636/6434 MS: 3 ShuffleBytes-ChangeBit-EraseBytes-
+#121956969	REDUCE cov: 90 ft: 240 corp: 78/145Kb lim: 8192 exec/s: 5989 rss: 427Mb L: 835/6434 MS: 4 CrossOver-ChangeASCIIInt-EraseBytes-CrossOver-
+#134217728	pulse  cov: 90 ft: 240 corp: 78/145Kb lim: 8192 exec/s: 6068 rss: 427Mb
+#140270018	RELOAD cov: 90 ft: 241 corp: 79/151Kb lim: 8192 exec/s: 6079 rss: 427Mb
+==1465358== libFuzzer: run interrupted; exiting
+stat::number_of_executed_units: 143910772
+stat::average_exec_per_sec:     6122
+stat::new_units_added:          9
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              427

@@ -176,7 +176,16 @@ not found, the same function           3   tw-checksum-top, ancestor-shift, inde
 
 four of the sixteen, `index-range`, `grind-sum`, `root-byte` and `sl-root-byte`, are found only by the cases made with a secret, and none of the inputs the run made finds them. `empty` was not found until the harness was changed: it gave an empty signature a one-byte block, so the read of its first byte was inside it. an empty part is now the end of a block. the 28800 seconds ran with the earlier harness, and the unchanged source refuses an empty signature at line 366 before it reads one.
 
-not done: a second run of 28800 seconds with the changed harness, stateful signing which `shrincs.cpp` does not have, and a machine check of the parser, which is read in `checks/shrincs/README.md`.
+18 december 2026, the changed harness from that corpus, four processes at nice 10. it was to run 28800 seconds and was stopped from outside at 23506 when the machine ran short of memory, with each process at 428 MB or under.
+
+```
+harness          processes  inputs      crashes  kept  reference accepts  verdicts that differ
+shrincs_verify   4          575528619   0        2570  1054               0
+```
+
+the run added 33 inputs and the reference refuses all of them.
+
+not done: the last 5294 seconds of that run, stateful signing which `shrincs.cpp` does not have, and a machine check of the parser, which is read in `checks/shrincs/README.md`.
 
 ## not done
 

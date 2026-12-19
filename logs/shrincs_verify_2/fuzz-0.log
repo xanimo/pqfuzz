@@ -1,0 +1,36 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1310205237
+INFO: Loaded 1 modules   (394 inline 8-bit counters): 394 [0x5596030e7e78, 0x5596030e8002), 
+INFO: Loaded 1 PC tables (394 PCs): 394 [0x5596030e8008,0x5596030e98a8), 
+INFO:     2537 files found in /home/bluezr/source/repos/pqfuzz/corpus/shrincs
+INFO: seed corpus: files: 2537 min: 1b max: 6434b total: 6376537b rss: 34Mb
+#2538	INITED cov: 90 ft: 240 corp: 81/147Kb exec/s: 0 rss: 91Mb
+#14124	REDUCE cov: 90 ft: 240 corp: 81/147Kb lim: 6554 exec/s: 14124 rss: 166Mb L: 53/6434 MS: 5 ChangeBit-ShuffleBytes-ChangeByte-CMP-EraseBytes- DE: "\233\315\201\031\314.\323l\256\245\215\240\372suw"-
+#16384	pulse  cov: 90 ft: 240 corp: 81/147Kb lim: 6566 exec/s: 8192 rss: 177Mb
+#32768	pulse  cov: 90 ft: 240 corp: 81/147Kb lim: 6734 exec/s: 8192 rss: 265Mb
+#65536	pulse  cov: 90 ft: 240 corp: 81/147Kb lim: 7058 exec/s: 8192 rss: 408Mb
+#131072	pulse  cov: 90 ft: 240 corp: 81/147Kb lim: 7718 exec/s: 8192 rss: 428Mb
+#174770	REDUCE cov: 90 ft: 240 corp: 81/147Kb lim: 8150 exec/s: 7944 rss: 428Mb L: 64/6434 MS: 4 PersAutoDict-CMP-ShuffleBytes-EraseBytes- DE: "\233\315\201\031\314.\323l\256\245\215\240\372suw"-"\003\352\371\356\306$r\247_\237\353\330\345\324=\364"-
+#262144	pulse  cov: 90 ft: 240 corp: 81/147Kb lim: 8192 exec/s: 8192 rss: 428Mb
+#524288	pulse  cov: 90 ft: 240 corp: 81/147Kb lim: 8192 exec/s: 7943 rss: 428Mb
+#1048576	pulse  cov: 90 ft: 240 corp: 81/147Kb lim: 8192 exec/s: 7133 rss: 428Mb
+#2097152	pulse  cov: 90 ft: 240 corp: 81/147Kb lim: 8192 exec/s: 5698 rss: 428Mb
+#4100066	REDUCE cov: 90 ft: 240 corp: 81/147Kb lim: 8192 exec/s: 3901 rss: 428Mb L: 62/6434 MS: 4 EraseBytes-CopyPart-PersAutoDict-ChangeBit- DE: "\233\315\201\031\314.\323l\256\245\215\240\372suw"-
+#4114569	REDUCE cov: 90 ft: 240 corp: 81/147Kb lim: 8192 exec/s: 3896 rss: 428Mb L: 57/6434 MS: 2 CMP-EraseBytes- DE: "\377\377\377\235"-
+#4143196	REDUCE cov: 90 ft: 240 corp: 81/147Kb lim: 8192 exec/s: 3890 rss: 428Mb L: 56/6434 MS: 1 EraseBytes-
+#4194304	pulse  cov: 90 ft: 240 corp: 81/147Kb lim: 8192 exec/s: 3851 rss: 428Mb
+#5098920	REDUCE cov: 90 ft: 240 corp: 81/147Kb lim: 8192 exec/s: 3839 rss: 428Mb L: 55/6434 MS: 3 InsertByte-EraseBytes-ChangeBinInt-
+#8388608	pulse  cov: 90 ft: 240 corp: 81/147Kb lim: 8192 exec/s: 4211 rss: 428Mb
+#16777216	pulse  cov: 90 ft: 240 corp: 81/147Kb lim: 8192 exec/s: 4979 rss: 428Mb
+#33554432	pulse  cov: 90 ft: 240 corp: 81/147Kb lim: 8192 exec/s: 5709 rss: 428Mb
+#43885760	REDUCE cov: 90 ft: 240 corp: 81/147Kb lim: 8192 exec/s: 5878 rss: 428Mb L: 54/6434 MS: 5 ChangeByte-PersAutoDict-EraseBytes-CMP-ChangeBit- DE: "\233\315\201\031\314.\323l\256\245\215\240\372suw"-"\027\314\352y\326\035\022%;\234.\010_\000#_"-
+#67108864	pulse  cov: 90 ft: 240 corp: 81/147Kb lim: 8192 exec/s: 6042 rss: 428Mb
+#134217728	pulse  cov: 90 ft: 240 corp: 81/147Kb lim: 8192 exec/s: 6194 rss: 428Mb
+#136784466	REDUCE cov: 90 ft: 240 corp: 81/147Kb lim: 8192 exec/s: 6213 rss: 428Mb L: 1039/6434 MS: 5 ChangeASCIIInt-ChangeASCIIInt-ChangeASCIIInt-CMP-EraseBytes- DE: "\377\377o\315(B\345T"-
+#143674103	RELOAD cov: 90 ft: 241 corp: 82/153Kb lim: 8192 exec/s: 6227 rss: 428Mb
+==1465361== libFuzzer: run interrupted; exiting
+stat::number_of_executed_units: 147468134
+stat::average_exec_per_sec:     6273
+stat::new_units_added:          8
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              428
