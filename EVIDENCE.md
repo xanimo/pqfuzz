@@ -132,6 +132,19 @@ ml-dsa-87           126.5, 128.7, 127.1   4.50, 4.59, 4.55
 slh-dsa-sha2-128s   444.2, 444.7, 440.4   15.81, 15.87, 15.76
 ```
 
+shrincs, 19 december 2026: `build/bench` followed by four accepted files of `corpus/shrincs`, `b_b-first-right_10579`, `_8517`, `_8970` and `_9554`, which are one stateless signature and stateful ones at depths 1, 32 and 255, each over a 32-byte message under the 22-byte context. three runs on each machine, and the other rows of those runs are within the ranges above. `logs/bench/x86_shrincs.txt` is the x86_64 output.
+
+```
+                    i5-10300H             Apple M2
+signature           us/verify  x ecdsa    us/verify       x ecdsa
+shrincs stateless   511.3 to 511.7  12.07 to 12.08   337.3 to 339.4  11.90 to 12.09
+shrincs depth 1     77.3 to 77.4    1.82 to 1.83     49.9 to 50.6    1.76 to 1.80
+shrincs depth 32    86.7            2.04 to 2.05     56.2 to 56.5    1.99 to 2.00
+shrincs depth 255   154.2 to 154.4  3.64             100.1 to 100.7  3.54 to 3.57
+```
+
+each is one signature and not a mean over signatures.
+
 ## vectors for falcon-512 and slh-dsa
 
 `vectors/` is three files of `src/test/data` at e2d961b142: the falcon round 3 submission's known answers and the NIST ACVP key generation, signature verification and deterministic signature generation groups for SLH-DSA-SHA2-128s. `python3 kat.py vectors/*.json | build/kat`.

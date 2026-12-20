@@ -1,6 +1,7 @@
 // Times one verification of each algorithm on the consensus message (a 32-byte
 // digest under the 22-byte context) against ECDSA in libsecp256k1.
-// usage: bench. Prints the best of five passes in microseconds.
+// usage: bench [shrincs_verify inputs]. Prints the best of five passes in microseconds.
+// Each input named is an accepted file of corpus/shrincs, timed through ShrincsVerify.
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -11,6 +12,7 @@
 #include "crypto/mldsa44.h"
 #include "crypto/mldsa87.h"
 #include "crypto/slhdsa_sha2_128s.h"
+#include "crypto/shrincs.h"
 static double now() { timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1e6 + t.tv_nsec / 1e3; }
 template <typename F> static double best(int n, F f)
 {
@@ -22,7 +24,7 @@ template <typename F> static double best(int n, F f)
     }
     return b;
 }
-int main()
+int main(int argc, char** argv)
 {
     const unsigned char* ctx = (const unsigned char*)"dogecoin-checksigpq-v1";
     unsigned char dg[32], seed[48]; for (int i = 0; i < 32; i++) dg[i] = (unsigned char)(i * 7 + 1); for (int i = 0; i < 48; i++) seed[i] = (unsigned char)(i + 3);
@@ -61,5 +63,17 @@ int main()
     printf("ml-dsa-44           %9.1f  %7.2f  3\n", m44, m44 / e);
     printf("ml-dsa-87           %9.1f  %7.2f  8\n", m87, m87 / e);
     printf("slh-dsa-sha2-128s   %9.1f  %7.2f  20\n", h, h / e);
+    for (int a = 1; a < argc; a++) {
+        FILE* fp = fopen(argv[a], "rb"); if (!fp) { perror(argv[a]); return 2; }
+        std::vector<unsigned char> b(8192); b.resize(fread(b.data(), 1, b.size(), fp)); fclose(fp);
+        if (b.size() < 52) return 2;
+        size_t cl = b[1], ml = (((size_t)b[2] << 8) | b[3]) % 513, o = 52 + cl + ml;
+        if (o >= b.size()) return 2;
+        const unsigned char* sg = b.data() + o; size_t sl = b.size() - o;
+        double t = best(300, [&] { return ShrincsVerify(b.data() + 4, 48, b.data() + 52 + cl, ml, b.data() + 52, cl, sg, sl); });
+        char name[32];
+        if (sg[0] == 255) snprintf(name, sizeof(name), "shrincs stateless"); else snprintf(name, sizeof(name), "shrincs depth %d", 255 - sg[0]);
+        printf("%-19s %9.1f  %7.2f  16\n", name, t, t / e);
+    }
     return 0;
 }

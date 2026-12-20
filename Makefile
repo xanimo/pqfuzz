@@ -90,7 +90,7 @@ $(B)/kat: kat.cpp $(B)/own_falcon512.o $(B)/own_falcon512_fft.o $(B)/own_falcon5
 
 # Verification times against ECDSA. SECP is a built libsecp256k1 source directory.
 SECP ?= $(SRC)/src/secp256k1
-BENCH_SRC = falcon512 falcon512_fft falcon512_fpr falcon512_ntru shake mldsa44 mldsa87 slhdsa_sha2_128s sha256 hmac_sha256
+BENCH_SRC = falcon512 falcon512_fft falcon512_fpr falcon512_ntru shake mldsa44 mldsa87 slhdsa_sha2_128s shrincs sha256 hmac_sha256
 $(B)/bench: bench.cpp
 	g++ -O2 -std=c++11 -DHAVE_CONFIG_H -I$(CURDIR)/cfg -I$(CURDIR)/cfg/config -I$(SRC)/src -I$(SECP)/include $< $(BENCH_SRC:%=$(SRC)/src/crypto/%.cpp) $(SECP)/.libs/libsecp256k1.a -lgmp -o $@
 
